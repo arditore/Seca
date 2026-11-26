@@ -599,7 +599,7 @@ private fun SearchResults(ui: PhoneUi, actions: RowActions) {
             val org = contact.organization
             contact.phoneNumbers.isNotEmpty() &&
                     (searchable(contact.displayName).contains(name) ||
-                            (org != null && searchable(org).contains(name)) || // 👈 Şirket ismiyle kişi arama eklendi
+                            (org != null && searchable(org).contains(name)) || // Searching with company name
                             (digits >= 2 && contact.phoneNumbers.any { ui.numbers.matchesDigits(it.raw, query) }))
         }
     }
@@ -608,7 +608,7 @@ private fun SearchResults(ui: PhoneUi, actions: RowActions) {
         ui.groups.filter { group ->
             val contact = group.match?.contact
             val org = contact?.organization
-            (contact != null && (searchable(contact.displayName).contains(name) || (org != null && searchable(org).contains(name)))) || // 👈 Şirket ismiyle geçmiş arama eklendi
+            (contact != null && (searchable(contact.displayName).contains(name) || (org != null && searchable(org).contains(name)))) || // Searching with company name
                     (digits >= 2 && group.latest.callable && ui.numbers.matchesDigits(group.latest.number, query))
         }.take(MAX_CALL_RESULTS)
     }
