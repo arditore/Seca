@@ -208,7 +208,7 @@
     <string name="restore_backup_hint">Przywraca brakujące kontakty, każdy do jego właściwego profilu</string>
     <string name="save">Zapisz</string>
     <string name="saved_in">Zapisane w</string>
-    <string name="saved_in_account_hint">To konto synchronizuje kontakt wszędzie tam, gdzie sięga</string>
+    <string name="saved_in_account_hint">To konto synchronizuje kontakt wszędzie tam, gdzie jest używane</string>
     <string name="saved_on_phone_hint">Zostaje tutaj i nigdzie indziej; nic nie jest synchronizowane</string>
     <string name="search_contacts">Szukaj kontaktów</string>
     <string name="send_message">Wyślij wiadomość</string>
