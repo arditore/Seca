@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_accept_intro">Seca Link: invito accettato, i nostri messaggi sono cifrati.</string>
+    <string name="link_encryption_failed">Cifratura non riuscita</string>
+    <string name="link_incomplete_invitation">Invito incompleto</string>
+    <string name="link_invalid_keys">Chiavi non valide: %1$s</string>
+    <string name="link_invite_intro">Seca Link: ti invito a una conversazione cifrata con Seca Messaggi.</string>
+    <string name="link_keys_not_found">Chiavi non trovate sui relay</string>
+    <string name="link_no_key_received">Nessuna chiave ricevuta da questo contatto</string>
+    <string name="link_no_network">Nessun accesso alla rete</string>
+    <string name="link_no_relay_accepted">Nessun relay ha accettato il messaggio</string>
+    <string name="link_not_kept">Ha accettato le chiavi ma non le conserva</string>
+    <string name="link_unknown_contact">Contatto sconosciuto</string>
+    <string name="link_untrusted_key">Chiave non approvata: %1$s</string>
+</resources>
