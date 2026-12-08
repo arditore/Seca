@@ -85,6 +85,10 @@ data class ContactsUi(
     val profiles: List<Profile> = listOf(ProfileStore.Principal),
     val currentProfileId: String = ProfileStore.Principal.id,
     val assignments: Map<String, String> = emptyMap(),
+    /** Who belongs where because of the address book they are in, rather than by hand (#44). */
+    val derived: Map<String, String> = emptyMap(),
+    /** Which profile stands for which address book, where one does (#44). */
+    val backing: Map<String, Place> = emptyMap(),
     val query: String = "",
     /** Null, the default, follows the wallpaper colours (Material You). */
     val palette: SecaPaletteSpec? = null,
@@ -133,7 +137,10 @@ data class ContactsUi(
 
     /** A contact never placed anywhere, or whose profile was deleted, is in Principal. */
     fun profileForKey(lookupKey: String): Profile =
-        profiles.firstOrNull { it.id == assignments[lookupKey] } ?: ProfileStore.Principal
+        // Filed by hand first, then by the book they are synced from: somebody who moved one
+        // contact out of its book's profile meant it (#44).
+        profiles.firstOrNull { it.id == (assignments[lookupKey] ?: derived[lookupKey]) }
+            ?: ProfileStore.Principal
 
     fun profileOf(contact: SecaContact): Profile = profileForKey(contact.lookupKey)
 
@@ -299,6 +306,21 @@ class ContactsViewModel(application: Application) : AndroidViewModel(application
     fun setBlack(black: Boolean) {
         store.setBlack(black)
         refreshPreferences()
+    }
+
+    /**
+     * Makes a profile that stands for an address book, or stops one standing for it (#44).
+     *
+     * Its members are then the book's, worked out afresh each time the list is read, so a
+     * contact added on another device is already in its profile here. Nothing is written to
+     * the book.
+     */
+    fun addProfileFor(place: Place) {
+        val name = place.name?.takeIf { it.isNotBlank() } ?: text(R.string.on_this_phone)
+        val profile = store.addProfile(name)
+        store.setBacking(profile.id, place)
+        refreshPreferences()
+        viewModelScope.launch { load() }
     }
 
     /** Writes every date in all three apps in this calendar (#83). */
@@ -675,6 +697,9 @@ class ContactsViewModel(application: Application) : AndroidViewModel(application
 
     private suspend fun load() {
         val contacts = repository.contacts(HiddenAccounts.hidden(getApplication()), store.nameOrder())
+        // Worked out with the contacts rather than with the preferences: it is read from the
+        // address books themselves, which is a trip to the provider (#44).
+        val derived = repository.membersOfBackedProfiles(store.backing())
         // Every number is read here, off the main thread: the list then only
         // looks results up, and scrolling never waits on parsing.
         withContext(Dispatchers.Default) {
@@ -687,6 +712,7 @@ class ContactsViewModel(application: Application) : AndroidViewModel(application
                 accounts = repository.accountsHolding(),
                 hiddenAccounts = HiddenAccounts.hidden(getApplication()),
                 nameOrder = store.nameOrder(),
+                derived = derived,
             )
         }
     }
@@ -703,6 +729,7 @@ class ContactsViewModel(application: Application) : AndroidViewModel(application
                 favoriteOrder = store.favoriteOrder(),
                 avatarShape = store.avatarShape(),
                 colourPerPerson = store.colourPerPerson(),
+                backing = store.backing(),
                 calendar = SecaCalendar.named(store.calendar()),
                 shapes = store.shapes().mapValues { (_, name) -> SecaAvatarShape.of(name) },
             )

@@ -247,6 +247,10 @@ internal fun SettingsScreen(ui: ContactsUi, viewModel: ContactsViewModel, withWr
                                 profile = profile,
                                 tone = index,
                                 count = ui.counts[profile.id] ?: 0,
+                                book = ui.backing[profile.id]?.let { book ->
+                                    book.name?.takeIf { it.isNotBlank() }
+                                        ?: stringResource(R.string.on_this_phone)
+                                },
                                 editable = profile.id != ProfileStore.Principal.id,
                                 onRename = { renaming = profile },
                                 onDelete = { deleting = profile },
@@ -265,6 +269,30 @@ internal fun SettingsScreen(ui: ContactsUi, viewModel: ContactsViewModel, withWr
                         }
                     }
                     SecaHint(stringResource(R.string.profiles_hint))
+                    // An address book is the same idea kept by the account, except that it
+                    // keeps itself: a profile can stand for one rather than be filed by hand
+                    // (#44). Only books that are not already standing for a profile.
+                    val books = ui.accounts.keys.filterNot { it in ui.backing.values }
+                    if (books.isNotEmpty()) {
+                        SecaSectionLabel(stringResource(R.string.from_an_account))
+                        books.forEachIndexed { index, book ->
+                            SecaGroupItem(
+                                index = index,
+                                count = books.size,
+                                onClick = { viewModel.addProfileFor(book) },
+                            ) {
+                                SecaSettingRow(
+                                    icon = SecaIcons.PersonOutline,
+                                    title = book.name?.takeIf { it.isNotBlank() }
+                                        ?: stringResource(R.string.on_this_phone),
+                                    subtitle = ui.accounts[book]?.let {
+                                        pluralStringResource(R.plurals.accounts_holding, it, it)
+                                    },
+                                )
+                            }
+                        }
+                        SecaHint(stringResource(R.string.from_an_account_hint))
+                    }
                     // A label is the same idea kept by the account, so one can be read in (#65).
                     val labels by produceState(initialValue = emptyList<ContactLabel>()) {
                         value = viewModel.labels()
@@ -529,6 +557,8 @@ private fun ProfileRow(
     profile: Profile,
     tone: Int,
     count: Int,
+    /** The address book it stands for, where it stands for one (#44). */
+    book: String?,
     editable: Boolean,
     onRename: () -> Unit,
     onDelete: () -> Unit,
@@ -547,7 +577,10 @@ private fun ProfileRow(
         ) {
             Text(profile.label(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             Text(
-                text = pluralStringResource(R.plurals.contacts_count, count, count),
+                text = listOfNotNull(
+                    pluralStringResource(R.plurals.contacts_count, count, count),
+                    book,
+                ).joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

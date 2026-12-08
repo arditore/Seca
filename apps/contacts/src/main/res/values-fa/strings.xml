@@ -269,4 +269,7 @@
         <item quantity="one">%d نفر</item>
         <item quantity="other">%d نفر</item>
     </plurals>
+    <string name="sim_changed">روی سیم‌کارت تغییر کرد</string>
+    <string name="from_an_account">از یک دفترچهٔ نشانی</string>
+    <string name="from_an_account_hint">پروفایلی که به یک دفترچه تکیه دارد، افرادش را از خود دفترچه می‌گیرد و با آن همراه می‌ماند. چیزی در دفترچه نوشته نمی‌شود.</string>
 </resources>

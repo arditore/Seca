@@ -226,6 +226,50 @@ class ContactsRepository(
         rawContactAccounts().values.flatten().groupingBy { it }.eachCount()
     }
 
+    /**
+     * Who belongs to a profile that is backed by an address book (#44).
+     *
+     * A profile can be a book rather than a list somebody keeps by hand: everyone synced from
+     * "work" is in the work profile, with nothing to assign and nothing to keep up to date.
+     * This works that out — lookup key to profile id — from the books themselves, so a contact
+     * added on a laptop this morning is already in its profile here.
+     *
+     * [backing] says which profile stands for which book. A contact in two backed books lands
+     * in the first of them, by the order the profiles are listed in, because a contact belongs
+     * to one profile and the alternative is silently dropping it from both.
+     */
+    suspend fun membersOfBackedProfiles(backing: Map<String, Place>): Map<String, String> =
+        withContext(Dispatchers.IO) {
+            if (backing.isEmpty()) return@withContext emptyMap()
+            val places = rawContactAccounts()
+            if (places.isEmpty()) return@withContext emptyMap()
+            val keys = lookupKeys()
+            buildMap {
+                places.forEach { (contactId, held) ->
+                    val key = keys[contactId] ?: return@forEach
+                    val profile = backing.entries.firstOrNull { (_, book) -> book in held }?.key
+                    if (profile != null) put(key, profile)
+                }
+            }
+        }
+
+    /** Every contact's lookup key by its id, for joining to the raw rows above. */
+    private fun lookupKeys(): Map<Long, String> = runCatching {
+        resolver.query(
+            Contacts.CONTENT_URI,
+            arrayOf(Contacts._ID, Contacts.LOOKUP_KEY),
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            buildMap {
+                while (cursor.moveToNext()) {
+                    cursor.getString(1)?.let { put(cursor.getLong(0), it) }
+                }
+            }
+        }
+    }.getOrNull().orEmpty()
+
     /** Emits whenever the contacts provider changes, whichever app changed it. */
     fun changes(): Flow<Unit> = callbackFlow {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {

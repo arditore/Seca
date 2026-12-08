@@ -84,6 +84,27 @@ object SimContacts {
         }
 
     /**
+     * Changes one entry already on the card, in its place (#64).
+     *
+     * The provider is handed both the old entry and the new one, which is the only way it
+     * knows how to change something: it finds the record by what it holds and writes the
+     * replacement into the same place, so the entry keeps its number on the card. Deleting and
+     * writing again would move it to the end and, on a full card, might not fit back at all.
+     */
+    suspend fun change(context: Context, entry: SimEntry, name: String, number: String): Boolean =
+        withContext(Dispatchers.IO) {
+            if (!canWrite(context) || number.isBlank()) return@withContext false
+            val values = ContentValues().apply {
+                put(COLUMN_TAG, entry.name)
+                put(COLUMN_NUMBER, entry.number)
+                put(COLUMN_NEW_TAG, name.trim())
+                put(COLUMN_NEW_NUMBER, number.filterNot(Char::isWhitespace))
+            }
+            runCatching { context.contentResolver.update(uriFor(entry.subscriptionId), values, null, null) > 0 }
+                .getOrDefault(false)
+        }
+
+    /**
      * Takes one entry off the card.
      *
      * The provider is told which entry by what it holds, not by its place: that is the only
@@ -189,4 +210,8 @@ object SimContacts {
 
     /** What an insert calls the name. The read calls it something else, which is the provider's doing. */
     private const val COLUMN_TAG = "tag"
+
+    /** And what a change calls the name and the number it is to become. */
+    private const val COLUMN_NEW_TAG = "newTag"
+    private const val COLUMN_NEW_NUMBER = "newNumber"
 }

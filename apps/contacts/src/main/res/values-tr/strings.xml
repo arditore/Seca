@@ -269,4 +269,7 @@
     <string name="sort_by">Sıralama ölçütü</string>
     <string name="sort_by_given">Ad</string>
     <string name="sort_by_family">Soyad</string>
+    <string name="sim_changed">Kartta değiştirildi</string>
+    <string name="from_an_account">Bir adres defterinden</string>
+    <string name="from_an_account_hint">Bir deftere dayanan profil kişilerini defterden alır ve onu izler. Deftere hiçbir şey yazılmaz.</string>
 </resources>
