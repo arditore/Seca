@@ -18,6 +18,13 @@
     <uses-permission android:name="android.permission.SEND_SMS" />
     <!-- Multimedia messages come later, but the default messaging app must accept them. -->
     <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <!-- The announcement of a picture message is a WAP push, and which of the two permissions
+         the telephony stack asks for before handing it over is not the same on every phone:
+         AOSP asks for RECEIVE_MMS, and stacks that ask for this one instead dropped the push
+         in silence, so no picture message ever arrived while Seca was the default app. Both
+         are in the SMS group, which the default messaging app is granted whole, so declaring
+         it asks nobody for anything new (#72). -->
+    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
     <!-- Which SIMs can send, so a text can be sent from the other one this once. Android
          gives this to whichever app the owner made their messaging app, with the rest. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
