@@ -17,6 +17,7 @@ import com.seca.messages.sms.ConversationNotice
 import com.seca.messages.sms.Message
 import com.seca.messages.sms.MessageStatus
 import com.seca.messages.sms.MessagesRepository
+import com.seca.messages.sms.foldTapbacks
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.conflate
@@ -66,7 +67,9 @@ class LinkConversations(context: Context) {
         val encrypted = number?.let(store::forNumber).orEmpty().map { it.toMessage(threadId, address) }
         val peer = number?.let { link.peers[it] }
         return withLinkNotices(
-            messages = (sms + encrypted).sortedBy { it.date },
+            // A reaction an iPhone sent as a sentence goes onto the bubble it is about,
+            // rather than standing in the conversation as a message of its own (#115).
+            messages = foldTapbacks((sms + encrypted).sortedBy { it.date }),
             connectedAt = peer?.connectedAt ?: 0L,
             leftAt = peer?.leftAt ?: 0L,
             threadId = threadId,
