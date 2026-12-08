@@ -493,4 +493,5 @@
     <string name="mms_no_server">serwer operatora nie odpowiedział</string>
     <string name="mms_retry">operator poprosił o ponowienie</string>
     <string name="delete_conversations_text">Wiadomości znikną razem z nimi.</string>
+    <string name="cannot_reply">Do tego nadawcy nie można napisać.</string>
 </resources>

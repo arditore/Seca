@@ -492,6 +492,7 @@ internal fun ConversationContent(
                     draft = draft,
                     onContent = { uri -> staged = (staged + stagedFile(context, uri)).take(MAX_ATTACHMENTS) },
                     enabled = isDefaultApp || linked,
+                    writable = screen.address.any(Char::isDigit),
                     encrypted = linked,
                     onSend = {
                         when {
@@ -1810,6 +1811,8 @@ private fun Composer(
     onCancelReply: () -> Unit,
     recording: Boolean,
     recordingMillis: Long,
+    /** False for a sender that is a word and not a number, which nothing can answer (#111). */
+    writable: Boolean,
     /** False when the owner would rather have the send button on its own (#91). */
     voiceButton: Boolean,
     onStartVoice: () -> Unit,
@@ -1836,6 +1839,19 @@ private fun Composer(
             .imePadding()
             .padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
+        // A sender that is a word rather than a number — a bank, a carrier, a two-factor
+        // code — has no address a reply could be sent to. The network would take the message
+        // and drop it. Better to say so than to offer a field that quietly goes nowhere
+        // (#111).
+        if (!writable) {
+            Text(
+                text = stringResource(R.string.cannot_reply),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(start = 8.dp, top = 4.dp, bottom = 10.dp),
+            )
+            return@Column
+        }
         if (!enabled) {
             Text(
                 text = stringResource(R.string.enable_to_send),

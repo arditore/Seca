@@ -470,4 +470,5 @@
     <string name="mms_no_server">der Server des Anbieters antwortete nicht</string>
     <string name="mms_retry">der Anbieter bat um einen neuen Versuch</string>
     <string name="delete_conversations_text">Die Nachrichten gehen mit und kommen nicht zurück.</string>
+    <string name="cannot_reply">Diesem Absender kann nicht geschrieben werden.</string>
 </resources>

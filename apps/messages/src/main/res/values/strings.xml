@@ -470,4 +470,5 @@
     <string name="mms_no_server">the carrier’s server did not answer</string>
     <string name="mms_retry">the carrier asked to try again</string>
     <string name="delete_conversations_text">The messages go too, and do not come back.</string>
+    <string name="cannot_reply">This sender cannot be written to.</string>
 </resources>

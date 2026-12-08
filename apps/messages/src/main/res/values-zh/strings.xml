@@ -449,4 +449,5 @@
     <string name="mms_no_server">运营商的服务器没有响应</string>
     <string name="mms_retry">运营商要求重试</string>
     <string name="delete_conversations_text">消息也会一起删掉，而且回不来。</string>
+    <string name="cannot_reply">无法给这个发件人回信。</string>
 </resources>
