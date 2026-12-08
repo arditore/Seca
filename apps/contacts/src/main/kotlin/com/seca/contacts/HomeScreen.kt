@@ -258,40 +258,42 @@ private fun HomeTopBar(
                 Icon(SecaIcons.Settings, contentDescription = stringResource(R.string.settings))
             }
         }
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(top = 12.dp),
-        ) {
-            // Every contact first, then one tab per profile — but not the one everybody has
-            // before they have made any. "All" and "Main" are then the same list with the same
-            // number beside it, and a user wrote in having looked at two tabs both reading 404
-            // and asked what the second was for. Nothing: it comes back with the first profile
-            // the owner makes, which is the first moment it means anything.
-            val tabs = if (ui.profiles.size > 1) ui.profiles else emptyList()
-            item(key = "all-profiles") {
-                ProfileTab(
-                    name = stringResource(R.string.all),
-                    tone = null,
-                    count = ui.contacts.size,
-                    selected = ui.showingAll || tabs.isEmpty(),
-                    onClick = { onSelectProfile(ProfileStore.ALL) },
-                )
+        // Nothing at all until there is a profile to show. "All" and "Main" were the same
+        // list with the same number beside it, and somebody wrote in having looked at two
+        // tabs both reading 404 to ask what the second was for; a row that only offers to
+        // make a profile is a row most people scroll past forever (#110). Profiles are made
+        // in the settings, and the row appears the moment the first one exists.
+        val tabs = ui.profiles.takeIf { it.size > 1 }.orEmpty()
+        if (tabs.isNotEmpty()) {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(top = 12.dp),
+            ) {
+                item(key = "all-profiles") {
+                    ProfileTab(
+                        name = stringResource(R.string.all),
+                        tone = null,
+                        count = ui.contacts.size,
+                        selected = ui.showingAll || tabs.isEmpty(),
+                        onClick = { onSelectProfile(ProfileStore.ALL) },
+                    )
+                }
+                itemsIndexed(tabs, key = { _, profile -> profile.id }) { index, profile ->
+                    ProfileTab(
+                        name = profile.label(),
+                        tone = index,
+                        count = ui.counts[profile.id] ?: 0,
+                        selected = profile.id == ui.currentProfileId,
+                        onClick = { onSelectProfile(profile.id) },
+                        // Everybody has the first profile and nobody made it, so there is nothing
+                        // to rename it to and nowhere for its contacts to fall back to.
+                        onRename = { onRenameProfile(profile) }.takeIf { profile.id != ProfileStore.Principal.id },
+                        onDelete = { onDeleteProfile(profile) }.takeIf { profile.id != ProfileStore.Principal.id },
+                    )
+                }
+                item(key = "add-profile") { AddProfileTab(onClick = onAddProfile) }
             }
-            itemsIndexed(tabs, key = { _, profile -> profile.id }) { index, profile ->
-                ProfileTab(
-                    name = profile.label(),
-                    tone = index,
-                    count = ui.counts[profile.id] ?: 0,
-                    selected = profile.id == ui.currentProfileId,
-                    onClick = { onSelectProfile(profile.id) },
-                    // Everybody has the first profile and nobody made it, so there is nothing
-                    // to rename it to and nowhere for its contacts to fall back to.
-                    onRename = { onRenameProfile(profile) }.takeIf { profile.id != ProfileStore.Principal.id },
-                    onDelete = { onDeleteProfile(profile) }.takeIf { profile.id != ProfileStore.Principal.id },
-                )
-            }
-            item(key = "add-profile") { AddProfileTab(onClick = onAddProfile) }
         }
     }
 }
@@ -452,7 +454,10 @@ private fun HomeContent(
     }
     // The provider already sorts by name, so grouping keeps the letters in order.
     val sections = remember(shown, searching) {
-        if (searching) emptyMap() else shown.groupBy { sectionLetterOf(it.displayName) }
+        // Indexed by the name it is listed under, not by the one on screen: with the list
+        // ordered by surname those are different words, and the letters down the side were
+        // being taken from the wrong one (#120).
+        if (searching) emptyMap() else shown.groupBy { sectionLetterOf(it.sortKey.ifBlank { it.displayName }) }
     }
     // Where each letter's title sits in the list: after "My card" and the favourites.
     val letterIndex = remember(sections, favorites) {

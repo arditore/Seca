@@ -269,4 +269,9 @@
     <string name="sort_by">Sortieren nach</string>
     <string name="sort_by_given">Vorname</string>
     <string name="sort_by_family">Nachname</string>
+    <string name="sim_changed">Auf der Karte geändert</string>
+    <string name="from_an_account">Aus einem Adressbuch</string>
+    <string name="from_an_account_hint">Ein Profil, das für ein Adressbuch steht, nimmt seine Leute aus dem Buch und bleibt damit aktuell. In das Buch wird nichts geschrieben.</string>
+    <string name="name_prefix">Titel</string>
+    <string name="name_suffix">Namenszusatz</string>
 </resources>

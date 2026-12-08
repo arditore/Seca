@@ -470,4 +470,5 @@
     <string name="mms_no_server">operatörün sunucusu yanıt vermedi</string>
     <string name="mms_retry">operatör yeniden denenmesini istedi</string>
     <string name="delete_conversations_text">Mesajlar da gider ve geri gelmez.</string>
+    <string name="cannot_reply">Bu göndericiye yazılamaz.</string>
 </resources>

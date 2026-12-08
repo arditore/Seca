@@ -7,6 +7,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -141,7 +145,7 @@ private fun CallScreen(view: CallView, calls: List<CallView>, audio: AudioView, 
     var dialling by remember { mutableStateOf(false) }
     var replies by remember { mutableStateOf(false) }
 
-    Box(
+    BoxWithConstraints(
         Modifier
             .fillMaxSize()
             // A wash of the profile colour, so the category is felt before it is read. On a black
@@ -152,16 +156,23 @@ private fun CallScreen(view: CallView, calls: List<CallView>, audio: AudioView, 
                 ),
             ),
     ) {
+        // A call screen that does not fit is a call nobody can hang up. It happens on a
+        // four-inch phone, where the keypad's lower rows were off the bottom edge (#117), and
+        // on any phone held sideways, where the buttons went the same way (#107). Below the
+        // height a tall screen has, the face shrinks and the whole thing scrolls, so every
+        // button is reachable whatever the shape of the screen.
+        val tight = maxHeight < TALL_ENOUGH
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxSize()
                 .systemBarsPadding()
+                .then(if (tight) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                 .padding(horizontal = 24.dp, vertical = 16.dp),
         ) {
             Badges(view)
             // The avatar makes room for the keypad, so the caller and the timer stay in view.
-            val avatarSize by animateDpAsState(if (keypad) 72.dp else 148.dp, label = "avatar")
+            val avatarSize by animateDpAsState(if (keypad || tight) 72.dp else 148.dp, label = "avatar")
             SecaAvatar(
                 initials = initialsOf(title),
                 photoUri = null,
@@ -185,8 +196,9 @@ private fun CallScreen(view: CallView, calls: List<CallView>, audio: AudioView, 
             view.subtitle(numbers, LocalResources.current)?.let { ProfileLine(view, it) }
             StatusLine(view)
             OtherCall(view, calls)
-            // Pushes the buttons to the bottom of the screen.
-            Box(Modifier.weight(1f))
+            // Pushes the buttons to the bottom of the screen. Not while the column scrolls:
+            // a part that takes what is left of a height that has no end takes all of it.
+            if (tight) Spacer(Modifier.height(16.dp)) else Box(Modifier.weight(1f))
             when {
                 view.accountsToChoose.isNotEmpty() -> AccountChooser(view)
                 view.state == Call.STATE_RINGING || view.state == Call.STATE_SIMULATED_RINGING ->
@@ -220,6 +232,9 @@ private fun CallScreen(view: CallView, calls: List<CallView>, audio: AudioView, 
         )
     }
 }
+
+/** Under this, the call screen stops standing to attention and starts scrolling. */
+private val TALL_ENOUGH = 620.dp
 
 @Composable
 private fun Badges(view: CallView) {

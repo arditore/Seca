@@ -5,10 +5,13 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
+import com.seca.core.contacts.ContactsRepository
+import com.seca.core.contacts.PhoneNumbers
 import com.seca.core.contacts.SharedProfilesContract
 import com.seca.core.design.SecaAvatarShape
 import com.seca.core.design.secaPaletteOf
 import com.seca.core.design.stored
+import kotlinx.coroutines.runBlocking
 
 /**
  * Lets the other Seca apps read the profiles, and nothing else: no writes.
@@ -39,7 +42,13 @@ class ProfilesProvider : ContentProvider() {
                     SharedProfilesContract.COLUMN_AVATAR_SHAPE,
                 ),
             ).apply {
-                val assignments = store.assignments()
+                // Filed by hand, and then by the address book a contact is synced from, which
+                // the other two apps have no way of working out for themselves (#44).
+                val derived = runBlocking {
+                    ContactsRepository(requireContext().contentResolver, PhoneNumbers("ZZ"))
+                        .membersOfBackedProfiles(store.backing())
+                }
+                val assignments = derived + store.assignments()
                 val shapes = store.shapes()
                 (assignments.keys + shapes.keys).forEach { key ->
                     addRow(arrayOf<Any?>(key, assignments[key], shapes[key]))

@@ -102,12 +102,26 @@ class SimContactsTest {
         assertEquals("tag='O''Hara' AND number='+33612345678'", card.deleted.single())
     }
 
+    @Test
+    fun `changing an entry names the one to replace and the one to put there`() = runBlocking {
+        val entry = SimEntry(subscriptionId = 1, index = 2, name = "Ada", number = "+33612345678", email = "")
+
+        assertTrue(SimContacts.change(context, entry, name = "Ada L", number = "06 99 88 77 66"))
+
+        val sent = card.updated.single()
+        assertEquals("Ada", sent.getAsString("tag"))
+        assertEquals("+33612345678", sent.getAsString("number"))
+        assertEquals("Ada L", sent.getAsString("newTag"))
+        assertEquals("0699887766", sent.getAsString("newNumber"))
+    }
+
     /** Stands in for the telephony service's phonebook provider. */
     class FakeCard : ContentProvider() {
 
         val rows = mutableListOf<Array<Any?>>()
         val inserted = mutableListOf<ContentValues>()
         val deleted = mutableListOf<String>()
+        val updated = mutableListOf<ContentValues>()
 
         /** A phone that will not let the card be read at all, which several do. */
         var refuse = false
@@ -137,7 +151,10 @@ class SimContactsTest {
             return 1
         }
 
-        override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = 0
+        override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?): Int {
+            values?.let { updated += it }
+            return 1
+        }
 
         override fun getType(uri: Uri): String? = null
     }

@@ -285,4 +285,9 @@
     <string name="sort_by">Sortuj według</string>
     <string name="sort_by_given">Imienia</string>
     <string name="sort_by_family">Nazwiska</string>
+    <string name="sim_changed">Zmieniono na karcie</string>
+    <string name="from_an_account">Z książki adresowej</string>
+    <string name="from_an_account_hint">Profil oparty na książce bierze z niej swoje osoby i nadąża za nią. Nic nie jest do niej zapisywane.</string>
+    <string name="name_prefix">Tytuł</string>
+    <string name="name_suffix">Litery po nazwisku</string>
 </resources>

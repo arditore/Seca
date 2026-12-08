@@ -491,4 +491,5 @@
     <string name="mms_no_server">le serveur de l’opérateur n’a pas répondu</string>
     <string name="mms_retry">l’opérateur a demandé de réessayer</string>
     <string name="delete_conversations_text">Les messages partent avec, et ne reviennent pas.</string>
+    <string name="cannot_reply">Cet expéditeur ne peut pas recevoir de réponse.</string>
 </resources>

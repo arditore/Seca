@@ -269,4 +269,9 @@
     <string name="sort_by">Sort by</string>
     <string name="sort_by_given">First name</string>
     <string name="sort_by_family">Last name</string>
+    <string name="sim_changed">Changed on the card</string>
+    <string name="from_an_account">From an address book</string>
+    <string name="from_an_account_hint">A profile that stands for a book takes its people from the book itself, and keeps up with it. Nothing is written to the book.</string>
+    <string name="name_prefix">Title</string>
+    <string name="name_suffix">Letters after the name</string>
 </resources>

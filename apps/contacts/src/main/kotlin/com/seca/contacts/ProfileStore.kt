@@ -3,6 +3,7 @@ package com.seca.contacts
 import android.content.Context
 import androidx.core.content.edit
 import com.seca.core.contacts.NameOrder
+import com.seca.core.contacts.Place
 import com.seca.core.contacts.SharedProfilesContract
 import com.seca.core.design.SecaAvatarShape
 import com.seca.core.design.SecaPaletteSpec
@@ -50,6 +51,9 @@ class ProfileStore(context: Context) {
     fun deleteProfile(id: String) {
         saveCustomProfiles(customProfiles().filterNot { it.id == id })
         saveAssignments(assignments().filterValues { it != id })
+        // A profile that stood for an address book stops standing for it; the book is
+        // untouched, as it always was (#44).
+        setBacking(id, null)
         if (currentProfileId() == id) setCurrentProfile(Principal.id)
     }
 
@@ -63,6 +67,30 @@ class ProfileStore(context: Context) {
         val updated = assignments().toMutableMap()
         if (profileId == Principal.id) updated.remove(lookupKey) else updated[lookupKey] = profileId
         saveAssignments(updated)
+    }
+
+    /**
+     * Which address book a profile stands for, where it stands for one (#44).
+     *
+     * A profile backed by a book takes its members from the book rather than from anybody's
+     * filing. Kept as a map from profile id to the account, written as its type and name with
+     * a tab between them, since neither may contain one.
+     */
+    fun backing(): Map<String, Place> {
+        val json = prefs.getString(KEY_BACKING, null)?.let { JSONObject(it) } ?: return emptyMap()
+        return json.keys().asSequence().mapNotNull { id ->
+            val parts = json.getString(id).split(SEPARATOR)
+            if (parts.size != 2) null else id to Place(parts[0].ifEmpty { null }, parts[1].ifEmpty { null })
+        }.toMap()
+    }
+
+    fun setBacking(profileId: String, place: Place?) {
+        val updated = backing().toMutableMap()
+        if (place == null) updated.remove(profileId) else updated[profileId] = place
+        val json = JSONObject()
+        updated.forEach { (id, book) -> json.put(id, "${book.type.orEmpty()}$SEPARATOR${book.name.orEmpty()}") }
+        prefs.edit { putString(KEY_BACKING, json.toString()) }
+        announceChange()
     }
 
     /** Replaces every assignment at once, announcing a single change: for a backup being restored. */
@@ -223,6 +251,10 @@ class ProfileStore(context: Context) {
         private const val KEY_AVATAR_SHAPE = "avatar_shape"
     private const val KEY_COLOUR_PER_PERSON = "colour_per_person"
     private const val KEY_CALENDAR = "calendar"
+    private const val KEY_BACKING = "profile_backing"
+
+    /** Between an account’s type and its name: a tab, which neither of them may contain. */
+    private const val SEPARATOR = "	"
     private const val KEY_BY_GIVEN_NAME = "sort_by_given_name"
     private const val KEY_SHAPES = "avatar_shapes"
     private const val KEY_FAVORITE_ORDER = "favorite_order"

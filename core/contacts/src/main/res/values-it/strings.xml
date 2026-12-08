@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_number_place">%1$s · %2$s</string>
+    <string name="contacts_number_short">Numero breve</string>
+    <string name="contacts_number_unknown">Numero incompleto o sconosciuto</string>
+</resources>

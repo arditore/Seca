@@ -256,4 +256,9 @@
     <string name="sort_by">排序方式</string>
     <string name="sort_by_given">按名</string>
     <string name="sort_by_family">按姓</string>
+    <string name="sim_changed">已在卡上修改</string>
+    <string name="from_an_account">来自通讯录账本</string>
+    <string name="from_an_account_hint">挂在某个账本上的资料组，成员直接来自该账本并随之更新。不会向账本写入任何内容。</string>
+    <string name="name_prefix">头衔</string>
+    <string name="name_suffix">名后缀</string>
 </resources>

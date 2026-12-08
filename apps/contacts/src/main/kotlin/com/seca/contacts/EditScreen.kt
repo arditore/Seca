@@ -115,6 +115,8 @@ internal fun EditScreen(
     var givenName by remember(id) { mutableStateOf("") }
     var familyName by remember(id) { mutableStateOf("") }
     var middleName by remember(id) { mutableStateOf("") }
+    var namePrefix by remember(id) { mutableStateOf("") }
+    var nameSuffix by remember(id) { mutableStateOf("") }
     var nickname by remember(id) { mutableStateOf("") }
     var moreName by remember(id) { mutableStateOf(false) }
     val customFields = remember(id) { mutableStateListOf<CustomField>() }
@@ -175,8 +177,11 @@ internal fun EditScreen(
                 givenName = loaded.givenName.ifEmpty { if (loaded.familyName.isEmpty()) loaded.displayName else "" }
                 familyName = loaded.familyName
                 middleName = loaded.middleName
+                namePrefix = loaded.namePrefix
+                nameSuffix = loaded.nameSuffix
                 nickname = loaded.nickname?.value.orEmpty()
-                moreName = middleName.isNotEmpty() || nickname.isNotEmpty()
+                moreName = middleName.isNotEmpty() || nickname.isNotEmpty() ||
+                    namePrefix.isNotEmpty() || nameSuffix.isNotEmpty()
                 customFields.addAll(loaded.customFields)
                 phones.addAll(loaded.phones)
                 emails.addAll(loaded.emails)
@@ -226,6 +231,8 @@ internal fun EditScreen(
                             givenName = givenName,
                             familyName = familyName,
                             middleName = middleName,
+                            namePrefix = namePrefix,
+                            nameSuffix = nameSuffix,
                             nickname = nickname,
                             phones = phones.toList(),
                             emails = emails.toList(),
@@ -290,6 +297,11 @@ internal fun EditScreen(
                     if (moreName) {
                         NameField(middleName, stringResource(R.string.middle_name)) { middleName = it }
                         NameField(nickname, stringResource(R.string.nickname)) { nickname = it }
+                        // A title and the letters after a name: read from the card since
+                        // always, written back since never, so saving a contact lost them
+                        // (#120).
+                        NameField(namePrefix, stringResource(R.string.name_prefix)) { namePrefix = it }
+                        NameField(nameSuffix, stringResource(R.string.name_suffix)) { nameSuffix = it }
                     } else {
                         AddFieldButton(stringResource(R.string.add_middle_name_nickname)) { moreName = true }
                     }

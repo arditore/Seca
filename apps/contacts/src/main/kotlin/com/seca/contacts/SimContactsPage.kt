@@ -9,6 +9,18 @@ import android.telephony.SubscriptionManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.seca.core.design.component.SecaDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -63,7 +75,9 @@ internal fun SimContactsPage(viewModel: ContactsViewModel) {
     // A card put in or taken out changes the list; the page follows rather than going stale.
     WatchingCards(enabled = allowed) { reload++ }
 
+    var editing by remember { mutableStateOf<SimEntry?>(null) }
     val written = stringResource(R.string.sim_added)
+    val changed = stringResource(R.string.sim_changed)
     val refused = stringResource(R.string.sim_write_failed)
     val removed = stringResource(R.string.sim_removed)
     val pickNumber = rememberLauncherForActivityResult(PickPhoneNumber()) { picked ->
@@ -78,6 +92,20 @@ internal fun SimContactsPage(viewModel: ContactsViewModel) {
         }
     }
 
+    editing?.let { entry ->
+        SimEntryDialog(
+            entry = entry,
+            onDismiss = { editing = null },
+            onKeep = { name, number ->
+                editing = null
+                scope.launch {
+                    val done = SimContacts.change(context, entry, name, number)
+                    viewModel.say(if (done) changed else refused)
+                    reload++
+                }
+            },
+        )
+    }
     if (!allowed) {
         SecaGroupItem(index = 0, count = 1, onClick = { ask.launch(SimPermissions) }) {
             SecaSettingRow(
@@ -103,6 +131,7 @@ internal fun SimContactsPage(viewModel: ContactsViewModel) {
                 SecaGroupItem(index = row, count = card.entries.size) {
                     SimEntryRow(
                         entry = entry,
+                        onEdit = { editing = entry }.takeIf { SimContacts.canWrite(context) },
                         onCopy = {
                             scope.launch {
                                 viewModel.saveFromSim(entry)
@@ -133,10 +162,12 @@ internal fun SimContactsPage(viewModel: ContactsViewModel) {
     SecaHint(stringResource(R.string.sim_contacts_note))
 }
 
-/** One entry of the card: what it says, where it sits, and the two things that can be done with it. */
+/** One entry of the card: what it says, where it sits, and what can be done with it. */
 @Composable
-private fun SimEntryRow(entry: SimEntry, onCopy: () -> Unit, onRemove: () -> Unit) {
+private fun SimEntryRow(entry: SimEntry, onEdit: (() -> Unit)?, onCopy: () -> Unit, onRemove: () -> Unit) {
     SecaSettingRow(
+        // Touching the line itself changes what is written on the card, where that is allowed.
+        modifier = if (onEdit != null) Modifier.clickable(onClickLabel = null, onClick = onEdit) else Modifier,
         icon = SecaIcons.Sim,
         title = entry.name.ifBlank { entry.number },
         subtitle = listOfNotNull(
@@ -150,6 +181,48 @@ private fun SimEntryRow(entry: SimEntry, onCopy: () -> Unit, onRemove: () -> Uni
             }
             IconButton(onClick = onRemove) {
                 Icon(SecaIcons.Delete, contentDescription = stringResource(R.string.sim_remove_from_card))
+            }
+        },
+    )
+}
+
+/**
+ * Changing what one entry says, in the place it already occupies on the card (#64).
+ *
+ * A name and a number and nothing else, because that is what a card holds. The email a card
+ * may carry is left as it is: the provider's change takes a name and a number, and inventing a
+ * round trip to keep a third field would risk losing it.
+ */
+@Composable
+private fun SimEntryDialog(entry: SimEntry, onDismiss: () -> Unit, onKeep: (String, String) -> Unit) {
+    var name by remember { mutableStateOf(entry.name) }
+    var number by remember { mutableStateOf(entry.number) }
+    SecaDialog(
+        onDismiss = onDismiss,
+        icon = SecaIcons.Sim,
+        title = stringResource(R.string.edit),
+        confirmLabel = stringResource(R.string.save),
+        dismissLabel = stringResource(R.string.cancel),
+        onConfirm = { if (number.isNotBlank()) onKeep(name, number) },
+        content = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    singleLine = true,
+                    label = { Text(stringResource(R.string.name)) },
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = number,
+                    onValueChange = { number = it },
+                    singleLine = true,
+                    label = { Text(stringResource(R.string.number)) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         },
     )
