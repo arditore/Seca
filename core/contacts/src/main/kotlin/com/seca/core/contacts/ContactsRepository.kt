@@ -78,6 +78,9 @@ data class ContactDetail(
     val familyName: String,
     /** The name between the two, for whoever has one (#57). */
     val middleName: String,
+    /** The title in front of the name and the letters after it, where somebody has them (#120). */
+    val namePrefix: String,
+    val nameSuffix: String,
     /** What they are actually called, in a row of its own, so there may be none (#57). */
     val nickname: ContactField?,
     val starred: Boolean,
@@ -137,6 +140,10 @@ data class ContactInput(
     val familyName: String,
     /** The name between the two, for whoever has one (#57). */
     val middleName: String = "",
+    /** "Dr", "Prof": in front of the name, and never what the list is ordered by (#120). */
+    val namePrefix: String = "",
+    /** "Jr", "PhD": after it, and likewise. */
+    val nameSuffix: String = "",
     /** What they are actually called, searchable like the rest of the name (#57). */
     val nickname: String = "",
     val phones: List<ContactField>,
@@ -314,6 +321,8 @@ class ContactsRepository(
         var givenName = ""
         var familyName = ""
         var middleName = ""
+        var namePrefix = ""
+        var nameSuffix = ""
         var nickname: ContactField? = null
         var jobTitle = ""
         var organization: ContactField? = null
@@ -347,7 +356,11 @@ class ContactsRepository(
                         nameDataId = dataId
                         givenName = cursor.getString(3).orEmpty()
                         familyName = cursor.getString(4).orEmpty()
+                        // DATA4 is the title in front of a name and DATA6 the letters after
+                        // it, which this used to read past and then write away on a save.
+                        namePrefix = cursor.getString(5).orEmpty()
                         middleName = cursor.getString(6).orEmpty()
+                        nameSuffix = cursor.getString(7).orEmpty()
                     }
                     // A nickname is a row of its own, written by whichever app the owner used.
                     Nickname.CONTENT_ITEM_TYPE -> if (nickname == null) {
@@ -405,6 +418,8 @@ class ContactsRepository(
             givenName = givenName,
             familyName = familyName,
             middleName = middleName,
+            namePrefix = namePrefix,
+            nameSuffix = nameSuffix,
             nickname = nickname,
             starred = head.starred,
             phones = phones,
@@ -564,6 +579,8 @@ class ContactsRepository(
                     .withValue(StructuredName.GIVEN_NAME, input.givenName.trim())
                     .withValue(StructuredName.FAMILY_NAME, input.familyName.trim())
                     .withValue(StructuredName.MIDDLE_NAME, input.middleName.trim().ifEmpty { null })
+                    .withValue(StructuredName.PREFIX, input.namePrefix.trim().ifEmpty { null })
+                    .withValue(StructuredName.SUFFIX, input.nameSuffix.trim().ifEmpty { null })
                     .withValue(StructuredName.DISPLAY_NAME, displayNameOf(input).ifEmpty { null })
                     .build()
             } else if (displayNameOf(input).isNotEmpty()) {
@@ -1009,17 +1026,8 @@ class ContactsRepository(
     }.getOrDefault(emptyMap())
 
     /** Orders [rows] by the half of the name the owner asked for, then by the other. */
-    private fun ordered(rows: List<ContactRow>, order: NameOrder): List<ContactRow> {
-        val names = namesByContact()
-        fun keys(row: ContactRow): Pair<String, String> {
-            val (given, family) = names[row.id] ?: return row.name to ""
-            return if (order == NameOrder.GivenName) given to family else family to given
-        }
-        val comparator = compareBy<ContactRow, String>(String.CASE_INSENSITIVE_ORDER) { row ->
-            keys(row).first.ifBlank { row.name }
-        }.thenBy(String.CASE_INSENSITIVE_ORDER) { row -> keys(row).second }
-        return rows.sortedWith(comparator)
-    }
+    private fun ordered(rows: List<ContactRow>, order: NameOrder): List<ContactRow> =
+        ordered(rows, order, namesByContact())
 
     private fun queryContacts(order: NameOrder): List<ContactRow> {
         val projection = arrayOf(
@@ -1132,6 +1140,8 @@ class ContactsRepository(
             .withValue(StructuredName.GIVEN_NAME, input.givenName.trim())
             .withValue(StructuredName.FAMILY_NAME, input.familyName.trim())
             .withValue(StructuredName.MIDDLE_NAME, input.middleName.trim().ifEmpty { null })
+            .withValue(StructuredName.PREFIX, input.namePrefix.trim().ifEmpty { null })
+            .withValue(StructuredName.SUFFIX, input.nameSuffix.trim().ifEmpty { null })
             .withValue(StructuredName.DISPLAY_NAME, displayNameOf(input))
 
     private fun fieldRow(mimeType: String, field: ContactField): ContentProviderOperation.Builder =
@@ -1443,9 +1453,46 @@ internal data class ContactRow(
     val name: String,
     val starred: Boolean,
     val photoUri: String?,
+    /** The name the list is ordered and indexed by; see [sortKeyOf]. */
+    val sortKey: String = "",
 )
 
 internal data class PhoneRow(val contactId: Long, val number: String, val account: Place? = null)
+
+/**
+ * The name a contact is ordered and indexed by (#120, #109).
+ *
+ * The whole name in the order the owner asked for, and nothing else in front of it. Three
+ * things went wrong without it, all reported:
+ *
+ * A **title** is part of the name the provider hands over, so "Dr. Hans Meier" was filed under
+ * D, and a list with a dozen doctors in it had a dozen contacts under D with nothing in common.
+ *
+ * Only the **first word** was compared, with the other half as a tiebreaker. Somebody whose
+ * given name field holds "Andreas Przesang BBK Greiz" — which is how an import leaves it —
+ * then sorted after every plain "Andreas", because "Andreas" is a prefix of it. Comparing the
+ * whole name puts him back between Paschold and Roßberg, where the phone's own list has him.
+ *
+ * And the **index letter** was taken from the display name, which starts with the given name
+ * whatever the ordering: a list sorted by surname showed its letters as L, S, H, J, A, Y.
+ * Taking it from this key instead is what makes the alphabet down the side an alphabet again.
+ */
+internal fun sortKeyOf(given: String, family: String, display: String, order: NameOrder): String {
+    val parts = if (order == NameOrder.GivenName) listOf(given, family) else listOf(family, given)
+    return parts.filter { it.isNotBlank() }.joinToString(" ").ifBlank { display }
+}
+
+/** Orders rows by [sortKeyOf], and keeps the key on each row so the list can be indexed by it. */
+internal fun ordered(
+    rows: List<ContactRow>,
+    order: NameOrder,
+    names: Map<Long, Pair<String, String>>,
+): List<ContactRow> = rows
+    .map { row ->
+        val (given, family) = names[row.id] ?: ("" to "")
+        row.copy(sortKey = sortKeyOf(given, family, row.name, order))
+    }
+    .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.sortKey })
 
 /**
  * Attaches each contact's numbers, dropping the same number written twice.
@@ -1480,6 +1527,7 @@ internal fun groupContacts(
             photoUri = row.photoUri,
             lookupKey = row.lookupKey,
             nickname = nicknames[row.id].orEmpty(),
+            sortKey = row.sortKey.ifBlank { row.name },
         )
     }
 }

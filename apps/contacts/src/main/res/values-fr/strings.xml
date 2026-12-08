@@ -285,4 +285,6 @@
     <string name="sim_changed">Modifié sur la carte</string>
     <string name="from_an_account">Depuis un carnet d’adresses</string>
     <string name="from_an_account_hint">Un profil adossé à un carnet prend ses membres du carnet lui-même et le suit. Rien n’est écrit dans le carnet.</string>
+    <string name="name_prefix">Titre</string>
+    <string name="name_suffix">Lettres après le nom</string>
 </resources>

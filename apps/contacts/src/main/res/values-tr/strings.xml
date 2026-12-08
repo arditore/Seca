@@ -272,4 +272,6 @@
     <string name="sim_changed">Kartta değiştirildi</string>
     <string name="from_an_account">Bir adres defterinden</string>
     <string name="from_an_account_hint">Bir deftere dayanan profil kişilerini defterden alır ve onu izler. Deftere hiçbir şey yazılmaz.</string>
+    <string name="name_prefix">Unvan</string>
+    <string name="name_suffix">Addan sonraki harfler</string>
 </resources>

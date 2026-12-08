@@ -285,4 +285,6 @@
     <string name="sim_changed">Cambiado en la tarjeta</string>
     <string name="from_an_account">Desde una libreta de direcciones</string>
     <string name="from_an_account_hint">Un perfil ligado a una libreta toma sus personas de la libreta y la sigue. No se escribe nada en ella.</string>
+    <string name="name_prefix">Tratamiento</string>
+    <string name="name_suffix">Letras tras el nombre</string>
 </resources>

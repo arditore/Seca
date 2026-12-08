@@ -452,7 +452,10 @@ private fun HomeContent(
     }
     // The provider already sorts by name, so grouping keeps the letters in order.
     val sections = remember(shown, searching) {
-        if (searching) emptyMap() else shown.groupBy { sectionLetterOf(it.displayName) }
+        // Indexed by the name it is listed under, not by the one on screen: with the list
+        // ordered by surname those are different words, and the letters down the side were
+        // being taken from the wrong one (#120).
+        if (searching) emptyMap() else shown.groupBy { sectionLetterOf(it.sortKey.ifBlank { it.displayName }) }
     }
     // Where each letter's title sits in the list: after "My card" and the favourites.
     val letterIndex = remember(sections, favorites) {
