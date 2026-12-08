@@ -307,7 +307,8 @@ private fun ProfileLine(view: CallView, subtitle: String) {
 @Composable
 private fun StatusLine(view: CallView) {
     val context = LocalContext.current
-    val text = if (view.connectTime > 0 && view.state != Call.STATE_DISCONNECTED && view.state != Call.STATE_DISCONNECTING) {
+    val running = view.state != Call.STATE_DISCONNECTED && view.state != Call.STATE_DISCONNECTING
+    val text = if (view.connectTime > 0 && running) {
         val seconds by produceState(0L, view.connectTime) {
             while (true) {
                 value = (System.currentTimeMillis() - view.connectTime) / 1000
@@ -315,6 +316,14 @@ private fun StatusLine(view: CallView) {
             }
         }
         elapsed(seconds.coerceAtLeast(0))
+    } else if (view.connectTime > 0) {
+        // The screen stays up for a moment after a call ends, and "Call ended" on its own
+        // throws away the one thing somebody looks for then: how long it lasted (#122). The
+        // clock stops at the moment the call did rather than carrying on counting.
+        val lasted = remember(view.connectTime) {
+            ((System.currentTimeMillis() - view.connectTime) / 1000).coerceAtLeast(0)
+        }
+        "${view.status(context)} · ${elapsed(lasted)}"
     } else {
         view.status(context)
     }
