@@ -470,4 +470,5 @@
     <string name="mms_no_server">il server dell\'operatore non ha risposto</string>
     <string name="mms_retry">l\'operatore ha chiesto di riprovare</string>
     <string name="delete_conversations_text">Anche i messaggi vengono eliminati e non possono essere recuperati.</string>
+    <string name="cannot_reply">Impossibile scrivere a questo mittente.</string>
 </resources>
