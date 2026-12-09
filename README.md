@@ -289,6 +289,28 @@ The licence is the thing that enforces this rather than the promise. Anyone who
 ships a changed Seca has to publish what they changed, so a closed build of this
 app with data collection in it is a copyright infringement, not a competitor.
 
+## 🙏 Donations
+
+Seca is free, has no account, no server of mine and nothing to sell. It is paid
+for in evenings. Somebody wrote in asking for a way to help, so here is one.
+The only thing it changes is the number of evenings.
+
+| | |
+|---|---|
+| **Bitcoin** (native SegWit) | `bc1qv2qj8kt9e9pf3tc47pzv4htqqav5dnxcezqez2` |
+| **Ethereum** (ERC-20) | `0xFFDD9b2C24CF091616d352666cFf33C4148e7569` |
+| **Monero** | `42pmm46UVmy9sUjmhjvynNFiAqW2hNjnCfuTAvTBYns7NnBps54gRtrLuixzjER5QfXm7f1o32dRv6qa7whAseoDPdsoHam` |
+
+Three things this does not buy, so that nobody has to wonder: a feature, a
+place in the queue, or any say in what Seca does with your data, which is
+nothing. Issues are answered in the order they can be answered in, by whoever
+reported them, paid or not.
+
+Coins rather than a platform because a donation page wants a name, an address
+and a bank, and because none of the three above asks you for yours. Nothing in
+the apps mentions this page: an app that asks you for money while reading your
+address book is the thing Seca exists not to be.
+
 ## 📜 License
 
 [GPL-3.0-or-later](LICENSE), except Seca Messages.

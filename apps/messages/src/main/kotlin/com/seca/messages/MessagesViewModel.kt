@@ -35,6 +35,7 @@ import com.seca.messages.mms.Attached
 import com.seca.messages.mms.ContactCard
 import com.seca.messages.mms.MmsAttachment
 import com.seca.messages.mms.MmsPdu
+import com.seca.messages.mms.MmsRepair
 import com.seca.messages.mms.MmsSender
 import com.seca.messages.mms.TooLarge
 import com.seca.messages.sms.SendingSim
@@ -157,6 +158,10 @@ class MessagesViewModel(application: Application) : AndroidViewModel(application
             loadProfiles()
             sharedProfiles.changes().conflate().collect { loadProfiles() }
         }
+        // Once, quietly: the pictures that arrived while the type table was wrong are still
+        // stored under the wrong name, and reading the store again does not change what is
+        // in it (#72).
+        viewModelScope.launch { MmsRepair.putRightOnce(application) }
     }
 
     private val link = SecaLink(application)
