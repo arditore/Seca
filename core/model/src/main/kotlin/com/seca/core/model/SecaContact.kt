@@ -11,6 +11,8 @@ data class SecaContact(
     val lookupKey: String = "",
     /** What they are actually called, searched like the name itself; empty for most (#57). */
     val nickname: String = "",
+    /** Company or organization name, searched like the name itself. */
+    val organization: String? = null,
     /**
      * The name this contact is listed under: the whole name in the order the owner chose,
      * without the title in front of it (#120). Empty where nothing read it, and then the
@@ -20,15 +22,15 @@ data class SecaContact(
 ) {
     /** Up to two letters used when no photo is available. */
     val initials: String
-        get() = initialsOf(displayName)
+    get() = initialsOf(displayName)
 }
 
 private val Whitespace = Regex("\\s+")
 
 /** Up to two letters taken from the first words of [name], for avatars. */
 fun initialsOf(name: String): String = name
-    .split(Whitespace)
-    .mapNotNull { word -> word.firstOrNull { it.isLetter() } }
-    .take(2)
-    .joinToString("")
-    .uppercase()
+.split(Whitespace)
+.mapNotNull { word -> word.firstOrNull { it.isLetter() } }
+.take(2)
+.joinToString("")
+.uppercase()
