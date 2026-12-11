@@ -9,18 +9,8 @@ and what a new release has to do in what order.
 | Seca Phone | **published** ([!49025](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/49025)), reproducible | requested ([#923](https://codeberg.org/IzzyOnDroid/repodata/issues/923)) |
 | Seca Messages | **published** ([!49106](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/49106)), reproducible, both native libraries built from source | requested ([#924](https://codeberg.org/IzzyOnDroid/repodata/issues/924)) |
 
-The reproducible build is not a claim. For 0.1.0-beta13, the APK f-droid.org serves has the
+The reproducible build is not a claim. For 0.1.0-beta14, the APK f-droid.org serves has the
 same SHA-256 as the one attached to the GitHub release, for all three:
-
-```text
-24931ae93a12b9eb67d691c95d458e992315ab93395c9113f286ae061e58167b  seca-contacts
-4cdf5d889213e1abb7b43106a38be4dce5f641a3dd1548b54404c97745114926  seca-phone
-487c15dfe49708ab0899280872f5a3f0f94095b682f36275dcd0fdeee3d7b56c  seca-messages
-```
-
-0.1.0-beta14 is published and waiting for their queue. These are the bytes attached to the
-release here, which is what their rebuild has to match; nothing is claimed about it until it
-has run:
 
 ```text
 8f8cd46ac5c907f4d019688e50d1b63193efb6a98149be6229fdadfaeaef0b3b  seca-contacts
@@ -28,8 +18,18 @@ ccdf23065277cfdf57b6b5abc908f3dc15235172467c78bf97a4ffd1a33e9b70  seca-phone
 215b7d37d8206219428497a985bccde1337579f3969a5c4e15fa671ef24deabe  seca-messages
 ```
 
+0.1.0-beta15 is published and waiting for their queue. These are the bytes attached to the
+release here, which is what their rebuild has to match; nothing is claimed about it until it
+has run:
+
+```text
+5e645c08e358340b74dd85e4f780cb7b6b80dc96df911c3dd02aa36dd77dbdb3  seca-contacts
+9bba09fc74f00d9c4bba33d9ecc646010438e2f04f9ad1f085834686e37f7056  seca-phone
+1d49b6df4090169ed66704278c861952824b046f683c34836a7af0cf73544e5e  seca-messages
+```
+
 Their server rebuilt each one from the tag, found the same bytes, and distributes ours with
-this project's signature. It held for 0.1.0-beta10 before this and through a change to the
+this project's signature. It held for 0.1.0-beta10 and beta13 before this, and through a change to the
 build itself in between, which is the interesting part: the property is maintained, not lucky.
 
 All three follow new tags by themselves (`AutoUpdateMode: Version`), so a release here reaches
