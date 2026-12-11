@@ -18,7 +18,7 @@ private fun zonedOf(millis: Long) = Instant.ofEpochMilli(millis).atZone(ZoneId.s
 /** The time of day, in the phone's 12- or 24-hour setting. */
 internal fun timeOf(context: Context, millis: Long): String {
     val pattern = if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
-    return zonedOf(millis).format(DateTimeFormatter.ofPattern(pattern, uiLocale()))
+    return zonedOf(millis).format(DateTimeFormatter.ofPattern(pattern, uiLocale(context)))
 }
 
 /** In the list: the time today, the weekday this week, else the date. */
@@ -26,7 +26,7 @@ internal fun shortDateOf(context: Context, millis: Long): String {
     val date = zonedOf(millis)
     val today = LocalDate.now()
     val day = date.toLocalDate()
-    val locale = uiLocale()
+    val locale = uiLocale(context)
     return when {
         day == today -> timeOf(context, millis)
         day.isAfter(today.minusDays(7)) -> date.format(DateTimeFormatter.ofPattern("EEE", locale))
@@ -54,7 +54,7 @@ internal fun periodOf(context: Context, millis: Long): String {
 internal fun dayTitleOf(context: Context, millis: Long): String {
     val day = zonedOf(millis).toLocalDate()
     val today = LocalDate.now()
-    val locale = uiLocale()
+    val locale = uiLocale(context)
     return when (day) {
         today -> context.getString(R.string.today)
         today.minusDays(1) -> context.getString(R.string.yesterday)

@@ -203,7 +203,7 @@ private fun endLabel(context: Context, millis: Long): String {
     return when (day) {
         today -> time
         today.plusDays(1) -> context.getString(R.string.tomorrow_at, time)
-        else -> "${day.format(DateTimeFormatter.ofPattern("EEEE", uiLocale()))} $time"
+        else -> "${day.format(DateTimeFormatter.ofPattern("EEEE", uiLocale(context)))} $time"
     }
 }
 

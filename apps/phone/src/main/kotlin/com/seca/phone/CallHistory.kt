@@ -50,7 +50,7 @@ internal fun dayOf(millis: Long, zone: ZoneId = ZoneId.systemDefault()): Long =
 /** "Today", "Yesterday", else the date — with its year only when it is not this year's. */
 internal fun dayLabel(context: Context, millis: Long, today: LocalDate = LocalDate.now()): String {
     val day = LocalDate.ofEpochDay(dayOf(millis))
-    val locale = uiLocale()
+    val locale = uiLocale(context)
     // The year is left out when the date is from this year, and which year that is depends on
     // the calendar being read: the Persian one turns in March (#83).
     val thisYear = Calendars.year(context, day) == Calendars.year(context, today)

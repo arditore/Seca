@@ -97,7 +97,7 @@ private var timeFormat: Triple<Locale, Boolean, DateTimeFormatter>? = null
 
 /** The time of day, in the phone's 12- or 24-hour setting. */
 internal fun timeOf(context: Context, millis: Long): String {
-    val locale = uiLocale()
+    val locale = uiLocale(context)
     val hours24 = DateFormat.is24HourFormat(context)
     val kept = timeFormat
     val formatter = if (kept != null && kept.first == locale && kept.second == hours24) {

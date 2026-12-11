@@ -67,7 +67,7 @@ object Calendars {
     }
 
     /** The language the screens are in, carrying the calendar the owner reads dates in. */
-    fun locale(context: Context): Locale = localeOf(of(context))
+    fun locale(context: Context): Locale = localeOf(of(context), uiLocale(context))
 
     /**
      * Whether a date has to be picked in a calendar Android's own picker cannot draw.
@@ -162,8 +162,7 @@ object Calendars {
     fun working(context: Context): Calendar = Calendar.getInstance(locale(context))
 
     /** The language with the chosen calendar written into it, which is all ICU needs to be told. */
-    internal fun localeOf(calendar: SecaCalendar): Locale {
-        val language = uiLocale()
+    internal fun localeOf(calendar: SecaCalendar, language: Locale = uiLocale()): Locale {
         val id = calendar.id ?: return language
         return Locale.Builder().setLocale(language).setUnicodeLocaleKeyword("ca", id).build()
     }
