@@ -20,6 +20,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -61,9 +63,9 @@ fun AutoBackupSection() {
 
     var folder by remember { mutableStateOf(settings.folder) }
     var rhythm by remember { mutableStateOf(settings.rhythm) }
-    var keep by remember { mutableStateOf(settings.keep) }
+    var keep by remember { mutableIntStateOf(settings.keep) }
     var portable by remember { mutableStateOf(settings.portable) }
-    var lastRun by remember { mutableStateOf(settings.lastRun) }
+    var lastRun by remember { mutableLongStateOf(settings.lastRun) }
     var chosen by remember { mutableStateOf<Uri?>(null) }
     var warning by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
