@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="design_app_contacts">Contatti</string>
-    <string name="design_app_locked">%1$s è bloccata</string>
-    <string name="design_app_locked_hint">Il contenuto resta nascosto finché non viene sbloccata.</string>
+    <string name="design_app_locked">%1$s è sotto blocco</string>
+    <string name="design_app_locked_hint">Il contenuto resta nascosto finché non lo sblocchi.</string>
     <string name="design_app_messages">Messaggi</string>
     <string name="design_app_phone">Telefono</string>
     <string name="design_back">Indietro</string>
     <string name="design_cancel">Annulla</string>
-    <string name="design_clear_search">Cancella la ricerca</string>
+    <string name="design_clear_search">Cancella ricerca</string>
     <string name="design_close">Chiudi</string>
     <string name="design_lock_app">Blocca %1$s</string>
     <string name="design_lock_app_on">Impronta o codice del telefono all\'apertura</string>
@@ -19,7 +19,7 @@
     <string name="design_palette_wallpaper">Sfondo</string>
     <string name="design_passphrase">Password</string>
     <string name="design_passphrase_confirm">Conferma la password</string>
-    <string name="design_passphrase_creating_hint">Senza questa password il backup non si apre più: nessuno può recuperarlo.</string>
+    <string name="design_passphrase_creating_hint">Senza questa password il backup non potrà mai più essere aperto: nessuno può recuperarlo.</string>
     <string name="design_passphrase_opening_hint">La password scelta quando è stato creato il backup.</string>
     <plurals name="design_passphrase_too_short">
         <item quantity="one">Almeno %d carattere</item>
@@ -45,20 +45,20 @@
     <string name="design_shape_clover">Quadrifoglio</string>
     <string name="design_shape_sunny">Sole</string>
     <string name="design_shape_flower">Fiore</string>
-    <string name="design_shape_section">Forma delle foto</string>
+    <string name="design_shape_section">Forma dei volti</string>
     <string name="design_shape_hint_playful">Una forma diversa per ogni persona</string>
     <string name="design_shape_hint_one">La stessa forma per tutti</string>
-    <string name="design_palette_mine">Personale</string>
+    <string name="design_palette_mine">La mia</string>
     <string name="design_palette_hue">Colore</string>
     <string name="design_palette_chroma">Intensità</string>
-    <string name="design_keep">Tieni</string>
+    <string name="design_keep">Mantieni</string>
     <string name="design_colour_per_person">Un colore per persona</string>
     <string name="design_colour_per_person_hint">Invece del colore del suo profilo</string>
     <string name="design_calendar">Calendario</string>
-    <string name="design_calendar_hint">Il calendario con cui le tre app scrivono le date</string>
+    <string name="design_calendar_hint">Il calendario in cui tutte e tre le app registrano le date</string>
     <string name="design_calendar_phone">Quello del telefono</string>
     <string name="design_calendar_gregorian">Gregoriano</string>
-    <string name="design_calendar_persian">Persiano (egira solare)</string>
+    <string name="design_calendar_persian">Persiano (Egira solare)</string>
     <string name="design_calendar_islamic">Islamico (Umm al-Qura)</string>
     <string name="design_calendar_buddhist">Buddhista</string>
     <string name="design_calendar_hebrew">Ebraico</string>
