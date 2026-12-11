@@ -66,7 +66,7 @@
     <string name="call_status_ended">Görüşme bitti</string>
     <string name="call_status_holding">Beklemede</string>
     <string name="call_status_incoming">Gelen arama</string>
-    <string name="call_status_select_sim">Bir SIM kart seç</string>
+    <string name="call_status_select_sim">Bir SIM kart seçin</string>
     <string name="call_with_other_sim">Başka bir SIM ile ara</string>
     <string name="calls">Aramalar</string>
     <string name="cancel">İptal</string>
@@ -90,7 +90,7 @@
     <string name="clear_all">Tümünü temizle</string>
     <string name="clear_history">Arama geçmişini temizle</string>
     <string name="clear_history_hint">Bu telefonda, tüm uygulamalar için</string>
-    <string name="clear_history_text">Yapılan ve gelen tüm aramalar, temelli.</string>
+    <string name="clear_history_text">Yapılan ve gelen tüm aramalar kalıcı olarak silinir.</string>
     <string name="clear_history_title">Tüm geçmiş temizlensin mi?</string>
     <string name="colors">Renkler</string>
     <string name="colors_need_contacts">Paketin renklerini seçmek için Seca Kişiler\'i kurun.</string>
@@ -130,7 +130,7 @@
     <string name="empty_profile">Bu profille arama yok</string>
     <string name="empty_rejected">Reddedilen veya engellenen arama yok</string>
     <string name="empty_voicemail">Sesli mesaj yok</string>
-    <string name="enter_number">Bir numara gir</string>
+    <string name="enter_number">Bir numara girin</string>
     <string name="erase">Sil</string>
     <string name="favorites">Favoriler</string>
     <string name="filter_all">Tümü</string>
@@ -198,7 +198,7 @@
     <string name="sim_usual">SIM %1$s · genellikle kullanılan</string>
     <string name="swap">Değiştir</string>
     <string name="swipe_to_act">Cevaplamak için kaydır</string>
-    <string name="swipe_to_act_hint">Düğmeyi yukarı kaydırarak cevaplayın, reddedin ve kapatın; böylece cebiniz bunu yapamaz.</string>
+    <string name="swipe_to_act_hint">Düğmeyi yukarı kaydırarak cevaplayın, reddedin ve kapatın; böylece yanlış bir dokunmaların önüne geçin.</string>
     <string name="tap_to_return">%1$s · Dönmek için dokunun</string>
     <string name="this_number">bu numara</string>
     <string name="today">Bugün</string>
@@ -221,9 +221,9 @@
     <string name="backup">Yedek</string>
     <string name="settings_appearance_hint">Palet, biçimler, sıra</string>
     <string name="settings_calls_hint">Arama ekranı, geçmiş</string>
-    <string name="settings_filtering_hint">Hangi aramalar çalar</string>
+    <string name="settings_filtering_hint">Hangi aramaların çalınacağı</string>
     <string name="settings_backup_hint">Yedekler, Seca paketi</string>
     <string name="settings_privacy_hint">Uygulama kilidi, gizli ekran</string>
     <string name="block_contact">Bu kişiyi engelle</string>
-    <string name="number_unblocked">Yeniden geçişe izin ver</string>
+    <string name="number_unblocked">Numaranın engeli kaldırıldı</string>
 </resources>
