@@ -22,15 +22,15 @@ data class SecaContact(
 ) {
     /** Up to two letters used when no photo is available. */
     val initials: String
-    get() = initialsOf(displayName)
+        get() = initialsOf(displayName)
 }
 
 private val Whitespace = Regex("\\s+")
 
 /** Up to two letters taken from the first words of [name], for avatars. */
 fun initialsOf(name: String): String = name
-.split(Whitespace)
-.mapNotNull { word -> word.firstOrNull { it.isLetter() } }
-.take(2)
-.joinToString("")
-.uppercase()
+    .split(Whitespace)
+    .mapNotNull { word -> word.firstOrNull { it.isLetter() } }
+    .take(2)
+    .joinToString("")
+    .uppercase()
