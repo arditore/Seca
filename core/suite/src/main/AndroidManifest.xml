@@ -15,8 +15,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application>
-        <!-- One Seca app telling the others which order the bar stands in. Guarded by the
-             signing key in both directions: only the Seca apps may send it or hear it. -->
+        <!-- One Seca app telling the others which order the bar stands in, and how the home
+             screen names and draws them. Guarded by the signing key in both directions: only
+             the Seca apps may send it or hear it. -->
         <receiver
             android:name="com.seca.core.suite.SuiteOrderSync$Receiver"
             android:exported="true"
@@ -31,6 +32,9 @@
         <package android:name="com.seca.contacts" />
         <package android:name="com.seca.phone" />
         <package android:name="com.seca.messages" />
+        <!-- Not in the bar, but told when the names or the icons change (LauncherEntry.FAMILY):
+             Android delivers nothing to an app this one cannot see. -->
+        <package android:name="com.seca.files" />
     </queries>
 
 </manifest>

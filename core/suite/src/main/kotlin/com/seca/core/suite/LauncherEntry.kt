@@ -4,6 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.content.edit
+import com.seca.core.design.SecaAppIdentity
 
 /**
  * How the app shows on the home screen: "Contacts" or "Seca Contacts" (#33), and the icon with
@@ -44,6 +45,13 @@ object LauncherEntry {
         ALIASES.filter { it != wanted }.forEach { setEnabled(packages, context, it, enabled = false) }
     }
 
+    /**
+     * The apps whose home screen entry follows the two choices: every app of the suite bar, and
+     * Seca Files, which is named and drawn like them but lives in its own repository
+     * (arditore/Seca-Files) and has no place in the bar. Each one is told by package name.
+     */
+    internal val FAMILY: List<String> = (SecaAppIdentity.entries.map { it.packageName } + FILES).distinct()
+
     /** The alias that shows [plain] names and [simple] icons. */
     internal fun aliasFor(plain: Boolean, simple: Boolean): String = when {
         plain && simple -> PLAIN_SIMPLE
@@ -68,6 +76,7 @@ object LauncherEntry {
 
     private const val KEY_PLAIN = "plain"
     private const val KEY_SIMPLE = "simple_icons"
+    private const val FILES = "com.seca.files"
     private const val SECA = ".LauncherSeca"
     private const val PLAIN = ".LauncherPlain"
     private const val SECA_SIMPLE = ".LauncherSecaSimple"

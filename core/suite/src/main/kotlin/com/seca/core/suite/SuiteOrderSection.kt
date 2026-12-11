@@ -100,10 +100,11 @@ fun SuiteOrderSection() {
  * In each Seca app's settings: whether the launcher says "Contacts" or "Seca Contacts" (#33),
  * and whether the icons keep their gradient (#131).
  *
- * Each switch changes all three apps, because nobody wants two of their three icons renamed or
- * redrawn. A launcher may take a moment to notice, and some redraw the drawer only when
- * something else makes them look again. Changing the icon also moves it: the launcher sees a
- * new entry, so one placed on the home screen has to be placed again.
+ * Each switch changes every Seca app, Seca Files included, because nobody wants some of their
+ * icons renamed or redrawn and not the others. A launcher may take a moment to notice, and
+ * some redraw the drawer only when something else makes them look again. Changing the icon
+ * also moves it: the launcher sees a new entry, so one placed on the home screen has to be
+ * placed again.
  */
 @Composable
 fun SuiteNamesSection() {
@@ -168,10 +169,12 @@ object SuiteOrderSync {
     private const val EXTRA_SIMPLE_ICONS = "simple_icons"
     private const val SEPARATOR = ","
 
-    /** The order the bar stands in, here and in the siblings. */
+    /** The order the bar stands in, here and in the other apps of the bar. */
     fun set(context: Context, order: List<SecaAppIdentity>) {
         SuiteOrder.store(context, order)
-        tell(context) { putExtra(EXTRA_ORDER, order.joinToString(SEPARATOR) { it.name }) }
+        tell(context, SecaAppIdentity.entries.map { it.packageName }) {
+            putExtra(EXTRA_ORDER, order.joinToString(SEPARATOR) { it.name })
+        }
     }
 
     /**
@@ -183,22 +186,23 @@ object SuiteOrderSync {
      */
     fun setPlainNames(context: Context, plain: Boolean) {
         LauncherEntry.apply(context, plain = plain)
-        tell(context) { putExtra(EXTRA_PLAIN_NAMES, plain) }
+        tell(context, LauncherEntry.FAMILY) { putExtra(EXTRA_PLAIN_NAMES, plain) }
     }
 
     /** Whether the launcher shows the simplified icons, here and in the siblings, the same way. */
     fun setSimpleIcons(context: Context, simple: Boolean) {
         LauncherEntry.apply(context, simple = simple)
-        tell(context) { putExtra(EXTRA_SIMPLE_ICONS, simple) }
+        tell(context, LauncherEntry.FAMILY) { putExtra(EXTRA_SIMPLE_ICONS, simple) }
     }
 
-    private fun tell(context: Context, extras: Intent.() -> Intent) {
-        SecaAppIdentity.entries
-            .filterNot { it.packageName == context.packageName }
+    /** Sends the change to each of [packages] but this app, by name. */
+    private fun tell(context: Context, packages: List<String>, extras: Intent.() -> Intent) {
+        packages
+            .filterNot { it == context.packageName }
             .forEach { sibling ->
                 runCatching {
                     context.sendBroadcast(
-                        Intent(ACTION).setPackage(sibling.packageName).extras(),
+                        Intent(ACTION).setPackage(sibling).extras(),
                         SuiteBackup.PERMISSION,
                     )
                 }

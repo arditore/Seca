@@ -1,5 +1,6 @@
 package com.seca.core.suite
 
+import com.seca.core.design.SecaAppIdentity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -11,6 +12,9 @@ import java.io.File
  * What matters most is what nobody chose: a phone that never opens either setting must keep
  * the entry it always had, because a launcher that sees a new one takes the old icon off the
  * home screen.
+ *
+ * This file is the same in the Seca and the Seca Files repositories, so it finds the apps from
+ * [LauncherEntry.FAMILY] and checks those whose sources are here.
  */
 class LauncherEntryTest {
 
@@ -30,13 +34,39 @@ class LauncherEntryTest {
     /** An entry the code enables and no manifest declares would leave the app with no icon. */
     @Test
     fun `every app declares every entry`() {
-        val root = generateSequence(File("").absoluteFile) { it.parentFile }
-            .first { File(it, "settings.gradle.kts").isFile }
-        val missing = listOf("contacts", "phone", "messages").flatMap { app ->
-            val manifest = File(root, "apps/$app/src/main/AndroidManifest.xml").readText()
-            LauncherEntry.ALIASES.filterNot { manifest.contains("android:name=\"$it\"") }.map { "$app $it" }
+        val manifests = LauncherEntry.FAMILY
+            .map { File(root(), "apps/${it.removePrefix("com.seca.")}/src/main/AndroidManifest.xml") }
+            .filter { it.isFile }
+        assertTrue("no app of the family in this repository", manifests.isNotEmpty())
+
+        val missing = manifests.flatMap { manifest ->
+            val text = manifest.readText()
+            LauncherEntry.ALIASES.filterNot { text.contains("android:name=\"$it\"") }.map { "$manifest $it" }
         }
 
         assertTrue(missing.joinToString(), missing.isEmpty())
     }
+
+    /** Seca Files is not in the bar, but its icon must change with the others. */
+    @Test
+    fun `every app of the bar and seca files are told, once each`() {
+        val family = LauncherEntry.FAMILY
+
+        assertTrue("com.seca.files" in family)
+        SecaAppIdentity.entries.forEach { assertTrue(it.packageName, it.packageName in family) }
+        assertEquals(family.size, family.toSet().size)
+    }
+
+    /** Android delivers no message to an app the sender cannot see. */
+    @Test
+    fun `every app told is one the manifest lets the sender see`() {
+        val manifest = File(root(), "core/suite/src/main/AndroidManifest.xml").readText()
+
+        val unseen = LauncherEntry.FAMILY.filterNot { manifest.contains("<package android:name=\"$it\" />") }
+
+        assertTrue(unseen.joinToString(), unseen.isEmpty())
+    }
+
+    private fun root(): File = generateSequence(File("").absoluteFile) { it.parentFile }
+        .first { File(it, "settings.gradle.kts").isFile }
 }
