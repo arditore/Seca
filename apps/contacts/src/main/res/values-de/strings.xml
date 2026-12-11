@@ -238,6 +238,8 @@
     <string name="your_name">Dein Name</string>
     <string name="show_my_card">Meine Karte anzeigen</string>
     <string name="show_my_card_hint">Oben in der Liste</string>
+    <string name="hide_numbers">Nummern ausblenden</string>
+    <string name="hide_numbers_hint">Die Liste zeigt nur Namen</string>
     <string name="birthday_with_age">%1$s (%2$s)</string>
     <plurals name="years_old">
         <item quantity="one">%d Jahr alt</item>

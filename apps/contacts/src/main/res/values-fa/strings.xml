@@ -204,6 +204,8 @@
     <string name="your_name">نام شما</string>
     <string name="show_my_card">نمایش کارت من</string>
     <string name="show_my_card_hint">در بالای فهرست</string>
+    <string name="hide_numbers">پنهان کردن شماره‌ها</string>
+    <string name="hide_numbers_hint">فهرست فقط نام‌ها را نشان می‌دهد</string>
     <plurals name="years_old">
         <item quantity="one">%d ساله</item>
         <item quantity="other">%d ساله</item>

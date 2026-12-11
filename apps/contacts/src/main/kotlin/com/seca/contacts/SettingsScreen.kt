@@ -423,7 +423,18 @@ internal fun SettingsScreen(ui: ContactsUi, viewModel: ContactsViewModel, withWr
                     }
                 }
                 SettingsPage.Privacy -> {
-                    SecaPrivacySettingsGroup(stringResource(R.string.app_name))
+                    SecaPrivacySettingsGroup(
+                        stringResource(R.string.app_name),
+                        more = listOf {
+                            SecaSwitchRow(
+                                icon = SecaIcons.Dialpad,
+                                title = stringResource(R.string.hide_numbers),
+                                subtitle = stringResource(R.string.hide_numbers_hint),
+                                checked = ui.hideNumbers,
+                                onCheckedChange = viewModel::setHideNumbers,
+                            )
+                        },
+                    )
 
                     SecaSectionLabel(stringResource(R.string.privacy))
                     SecaGroupItem(index = 0, count = 1) {

@@ -251,6 +251,8 @@
     <string name="contacts_imported_some_refused">Dodano: %1$d. Odrzucone przez telefon: %2$d.</string>
     <string name="show_my_card">Pokaż Moją wizytówkę</string>
     <string name="show_my_card_hint">Na górze listy</string>
+    <string name="hide_numbers">Ukryj numery</string>
+    <string name="hide_numbers_hint">Na liście widać tylko nazwy</string>
     <string name="birthday_with_age">%1$s (%2$s)</string>
     <plurals name="years_old">
         <item quantity="one">%d rok</item>

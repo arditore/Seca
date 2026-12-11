@@ -227,6 +227,8 @@
     <string name="your_name">你的名字</string>
     <string name="show_my_card">显示我的名片</string>
     <string name="show_my_card_hint">放在列表最上面</string>
+    <string name="hide_numbers">隐藏号码</string>
+    <string name="hide_numbers_hint">列表只显示名字</string>
     <string name="birthday_with_age">%1$s（%2$s）</string>
     <plurals name="years_old">
         <item quantity="other">%d 岁</item>

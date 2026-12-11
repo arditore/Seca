@@ -249,6 +249,8 @@
     <string name="your_name">Il tuo nome</string>
     <string name="show_my_card">Mostra La mia scheda</string>
     <string name="show_my_card_hint">In cima all\'elenco</string>
+    <string name="hide_numbers">Nascondi i numeri</string>
+    <string name="hide_numbers_hint">L\'elenco mostra solo i nomi</string>
     <string name="birthday_with_age">%1$s (%2$s)</string>
     <plurals name="years_old">
         <item quantity="one">%d anno</item>

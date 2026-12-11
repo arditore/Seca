@@ -144,16 +144,20 @@ fun SecaLockGate(lock: SecaAppLock, identity: SecaAppIdentity, content: @Composa
     }
 }
 
-/** The lock and private-screen switches, for an app's settings. */
+/**
+ * The lock and private-screen switches, for an app's settings, with [more] rows of the app's own
+ * below them in the same group.
+ */
 @Composable
-fun SecaPrivacySettingsGroup(appName: String) {
+fun SecaPrivacySettingsGroup(appName: String, more: List<@Composable () -> Unit> = emptyList()) {
     val context = LocalContext.current
     val settings = remember { SecaPrivacySettings(context) }
     val canLock = remember { SecaAppLock.canLock(context) }
     var lock by remember { mutableStateOf(settings.lockEnabled && canLock) }
     var privateScreen by remember { mutableStateOf(settings.privateScreen) }
+    val count = 2 + more.size
 
-    SecaGroupItem(index = 0, count = 2) {
+    SecaGroupItem(index = 0, count = count) {
         SecaSettingRow(
             icon = SecaIcons.Lock,
             title = stringResource(R.string.design_lock_app, appName),
@@ -165,7 +169,7 @@ fun SecaPrivacySettingsGroup(appName: String) {
             trailing = { Switch(checked = lock, onCheckedChange = null, enabled = canLock) },
         )
     }
-    SecaGroupItem(index = 1, count = 2) {
+    SecaGroupItem(index = 1, count = count) {
         SecaSettingRow(
             icon = SecaIcons.VisibilityOff,
             title = stringResource(R.string.design_private_screen),
@@ -178,6 +182,7 @@ fun SecaPrivacySettingsGroup(appName: String) {
             trailing = { Switch(checked = privateScreen, onCheckedChange = null) },
         )
     }
+    more.forEachIndexed { index, row -> SecaGroupItem(index = 2 + index, count = count) { row() } }
 }
 
 private fun Context.findActivity(): Activity? {

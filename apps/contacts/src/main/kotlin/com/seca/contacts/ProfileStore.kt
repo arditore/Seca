@@ -210,6 +210,13 @@ class ProfileStore(context: Context) {
         prefs.edit { putBoolean(KEY_MY_CARD, show) }
     }
 
+    /** Whether the list shows names alone, for a screen others can see (#126). Off by default. */
+    fun hideNumbers(): Boolean = prefs.getBoolean(KEY_HIDE_NUMBERS, false)
+
+    fun setHideNumbers(hide: Boolean) {
+        prefs.edit { putBoolean(KEY_HIDE_NUMBERS, hide) }
+    }
+
     fun setBlack(black: Boolean) {
         prefs.edit { putBoolean(KEY_BLACK, black) }
         announceChange()
@@ -249,17 +256,18 @@ class ProfileStore(context: Context) {
         private const val KEY_ASSIGNMENTS = "assignments"
         private const val KEY_CURRENT = "current_profile"
         private const val KEY_AVATAR_SHAPE = "avatar_shape"
-    private const val KEY_COLOUR_PER_PERSON = "colour_per_person"
-    private const val KEY_CALENDAR = "calendar"
-    private const val KEY_BACKING = "profile_backing"
+        private const val KEY_COLOUR_PER_PERSON = "colour_per_person"
+        private const val KEY_CALENDAR = "calendar"
+        private const val KEY_BACKING = "profile_backing"
 
-    /** Between an account’s type and its name: a tab, which neither of them may contain. */
-    private const val SEPARATOR = "	"
-    private const val KEY_BY_GIVEN_NAME = "sort_by_given_name"
-    private const val KEY_SHAPES = "avatar_shapes"
-    private const val KEY_FAVORITE_ORDER = "favorite_order"
-    private const val KEY_PALETTE = "palette"
+        /** Between an account’s type and its name: a tab, which neither of them may contain. */
+        private const val SEPARATOR = "	"
+        private const val KEY_BY_GIVEN_NAME = "sort_by_given_name"
+        private const val KEY_SHAPES = "avatar_shapes"
+        private const val KEY_FAVORITE_ORDER = "favorite_order"
+        private const val KEY_PALETTE = "palette"
         private const val KEY_BLACK = "black_theme"
         private const val KEY_MY_CARD = "show_my_card"
+        private const val KEY_HIDE_NUMBERS = "hide_numbers"
     }
 }

@@ -98,6 +98,8 @@ data class ContactsUi(
     val calendar: SecaCalendar = SecaCalendar.Phone,
     /** Whether the owner's own card sits at the top of the list. */
     val showMyCard: Boolean = true,
+    /** Whether the list shows names alone, without a number under each (#126). */
+    val hideNumbers: Boolean = false,
     val myCard: MyCard = MyCard(),
     val myPhoto: ImageBitmap? = null,
     /** The phone's SIM lines, read only once the owner allowed it. */
@@ -333,6 +335,12 @@ class ContactsViewModel(application: Application) : AndroidViewModel(application
     /** Shows or hides the owner's own card at the top of the list. */
     fun setShowMyCard(show: Boolean) {
         store.setShowMyCard(show)
+        refreshPreferences()
+    }
+
+    /** Keeps the numbers off the list, so only names show (#126). */
+    fun setHideNumbers(hide: Boolean) {
+        store.setHideNumbers(hide)
         refreshPreferences()
     }
 
@@ -726,6 +734,7 @@ class ContactsViewModel(application: Application) : AndroidViewModel(application
                 palette = store.palette(),
                 black = store.black(),
                 showMyCard = store.showMyCard(),
+                hideNumbers = store.hideNumbers(),
                 favoriteOrder = store.favoriteOrder(),
                 avatarShape = store.avatarShape(),
                 colourPerPerson = store.colourPerPerson(),

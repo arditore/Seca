@@ -238,6 +238,8 @@
     <string name="your_name">Adınız</string>
     <string name="show_my_card">Kartımı göster</string>
     <string name="show_my_card_hint">Listenin en üstünde</string>
+    <string name="hide_numbers">Numaraları gizle</string>
+    <string name="hide_numbers_hint">Listede yalnızca adlar görünür</string>
     <string name="birthday_with_age">%1$s (%2$s)</string>
     <plurals name="years_old">
         <item quantity="one">%d yaşında</item>

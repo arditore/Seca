@@ -571,7 +571,7 @@ private fun LazyListScope.contactGroup(
                 // While rows are being chosen, touching one chooses it too: nobody expects a
                 // list half in one mode and half in another.
                 onClick = { if (choosing && onChoose != null) onChoose(contact.id) else onOpen(contact) },
-                supportingText = number?.let(ui.numbers::display),
+                supportingText = number?.takeUnless { ui.hideNumbers }?.let(ui.numbers::display),
                 tone = ui.toneOf(contact),
                 photo = rememberContactThumbnail(contact.photoUri),
                 // Holding a row down starts choosing several (#88). It used to copy the
@@ -711,17 +711,20 @@ private fun MyCardRow(ui: ContactsUi, onClick: () -> Unit) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(
-                text = if (mine.isEmpty()) {
-                    stringResource(R.string.my_card_hint)
-                } else {
-                    mine.joinToString(" · ", transform = ui.numbers::display)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            val below = when {
+                mine.isEmpty() -> stringResource(R.string.my_card_hint)
+                ui.hideNumbers -> null
+                else -> mine.joinToString(" · ", transform = ui.numbers::display)
+            }
+            if (below != null) {
+                Text(
+                    text = below,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }
