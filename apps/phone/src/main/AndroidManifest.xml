@@ -119,6 +119,32 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+        <!-- The same two, with the simplified icon (#131). The four make every pairing of name
+             and icon, and still exactly one of them is enabled. -->
+        <activity-alias
+            android:name=".LauncherSecaSimple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_launcher_simple"
+            android:label="@string/app_name"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".LauncherPlainSimple"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_launcher_simple"
+            android:label="@string/app_name_plain"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <activity
             android:name=".PlaceCallActivity"

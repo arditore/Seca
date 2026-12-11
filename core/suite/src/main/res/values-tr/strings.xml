@@ -70,7 +70,9 @@
     <string name="suite_order_down">%1$s uygulamasını aşağı taşı</string>
     <string name="suite_plain_names">Sade adlar</string>
     <string name="suite_plain_names_hint">Başında “Seca” olmadan</string>
-    <string name="suite_names_section">Uygulama adları</string>
+    <string name="suite_names_section">Ana ekran</string>
+    <string name="suite_simple_icons">Sade simgeler</string>
+    <string name="suite_simple_icons_hint">Düz, renk geçişi olmadan</string>
     <string name="crash_title">Seca önceki sefer beklenmedik şekilde kapandı</string>
     <string name="crash_body">Kayıtlar burada. Hiçbir yere veri gönderilmedi. İnceleyin ve yalnızca isterseniz gönderin.</string>
     <string name="crash_send">Gönder</string>

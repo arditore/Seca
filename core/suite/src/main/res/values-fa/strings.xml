@@ -70,7 +70,9 @@
     <string name="suite_order_down">بردن %1$s به پایین</string>
     <string name="suite_plain_names">نام‌های ساده</string>
     <string name="suite_plain_names_hint">بدون «Seca» در ابتدا</string>
-    <string name="suite_names_section">نام برنامه‌ها</string>
+    <string name="suite_names_section">صفحهٔ اصلی</string>
+    <string name="suite_simple_icons">نمادهای ساده</string>
+    <string name="suite_simple_icons_hint">تخت، بدون گرادیان</string>
     <string name="crash_title">Seca بار پیش متوقف شد</string>
     <string name="crash_body">این چیزی است که ثبت کرده. هیچ‌چیز جایی فرستاده نشده. بخوانیدش و فقط اگر خواستید بفرستید.</string>
     <string name="crash_send">فرستادن</string>

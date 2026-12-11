@@ -70,7 +70,9 @@
     <string name="suite_order_down">把%1$s下移</string>
     <string name="suite_plain_names">简短名称</string>
     <string name="suite_plain_names_hint">前面不加“Seca”</string>
-    <string name="suite_names_section">应用名称</string>
+    <string name="suite_names_section">主屏幕</string>
+    <string name="suite_simple_icons">简洁图标</string>
+    <string name="suite_simple_icons_hint">纯色，无渐变</string>
     <string name="crash_title">Seca 上次意外停止了</string>
     <string name="crash_body">下面是它记录的内容。什么都还没有发出去。你可以先看看，想发再发。</string>
     <string name="crash_send">发送</string>

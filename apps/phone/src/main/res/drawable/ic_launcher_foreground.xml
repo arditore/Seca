@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The suite bar's Phone glyph (Material ic_phone), scaled 2.5x into the adaptive
-     icon's 66dp safe zone: its farthest corner sits 31.8dp from the centre, inside
-     the 33dp limit. -->
+<!-- The simplified Phone icon drawn for #131, in one flat colour. It is also the
+     monochrome layer Android tints for themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Drawn smaller than the artist's canvas, to sit like the icons around it. -->
     <group
-        android:scaleX="2.5"
-        android:scaleY="2.5"
-        android:translateX="24"
-        android:translateY="24">
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.7"
+        android:scaleY="0.7">
         <path
-            android:fillColor="#FFF7FAFA"
-            android:pathData="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z" />
+            android:fillColor="#FF1F6F74"
+            android:pathData="m 35.472,21 c -0.302,0.01 -0.604,0.03 -0.906,0.059 c -6.76,0.431 -12.325,5.475 -13.418,12.16 c -0.066,0.75 -0.115,1.5 -0.148,2.252 c 2.526E-05,28.458 23.07,51.529 51.529,51.528 c 0.752,-0.033 1.503,-0.082 2.253,-0.148 c 6.685,-1.093 11.728,-6.658 12.159,-13.418 c 0.029,-0.301 0.049,-0.603 0.059,-0.906 c 0,-0.16 -0.003,-0.32 -0.008,-0.48 c -0.066,-2.024 -2.222,-3.747 -4.227,-4.059 c -5.565,-0.866 -10.958,-2.614 -15.973,-5.178 c -1.807,-0.924 -4.565,-0.795 -5.807,0.804 c -1.913,2.461 -3.052,5.553 -3.052,8.912 c 0.017,0.501 -0.5,0.694 -1.181,0.408 c -9.784,-4.117 -17.571,-11.904 -21.688,-21.688 c -0.286,-0.68 -0.093,-1.198 0.407,-1.181 c 3.186,1.263E-05 6.133,-1.025 8.528,-2.764 c 1.639,-1.189 1.755,-3.878 0.759,-5.646 c -2.935,-5.207 -4.968,-10.873 -6.013,-16.758 c -0.355,-1.998 -1.744,-3.9 -3.274,-3.9 z" />
     </group>
 </vector>

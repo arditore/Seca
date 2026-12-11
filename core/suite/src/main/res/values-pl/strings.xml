@@ -70,7 +70,9 @@
     <string name="suite_order_down">Przenieś %1$s w dół</string>
     <string name="suite_plain_names">Proste nazwy</string>
     <string name="suite_plain_names_hint">Bez „Seca” z przodu</string>
-    <string name="suite_names_section">Nazwy aplikacji</string>
+    <string name="suite_names_section">Ekran główny</string>
+    <string name="suite_simple_icons">Proste ikony</string>
+    <string name="suite_simple_icons_hint">Płaskie, bez gradientu</string>
     <string name="crash_title">Seca zamknęła się ostatnim razem</string>
     <string name="crash_body">Oto co zostało zapisane. Nic nie zostało nigdzie wysłane. Przeczytaj i wyślij tylko jeśli chcesz.</string>
     <string name="crash_send">Wyślij</string>

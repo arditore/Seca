@@ -70,7 +70,9 @@
     <string name="suite_order_down">Sposta %1$s in giù</string>
     <string name="suite_plain_names">Nomi semplici</string>
     <string name="suite_plain_names_hint">Senza «Seca» davanti</string>
-    <string name="suite_names_section">Nomi delle app</string>
+    <string name="suite_names_section">Schermata Home</string>
+    <string name="suite_simple_icons">Icone semplici</string>
+    <string name="suite_simple_icons_hint">Piatte, senza sfumatura</string>
     <string name="crash_title">Seca si è fermata l\'ultima volta</string>
     <string name="crash_body">Ecco quello che ha registrato. Non è stato inviato da nessuna parte. Leggilo e invialo solo se vuoi.</string>
     <string name="crash_send">Invia</string>

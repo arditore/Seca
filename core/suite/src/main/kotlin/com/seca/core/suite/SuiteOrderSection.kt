@@ -97,18 +97,21 @@ fun SuiteOrderSection() {
 }
 
 /**
- * In each Seca app's settings: whether the launcher says "Contacts" or "Seca Contacts" (#33).
+ * In each Seca app's settings: whether the launcher says "Contacts" or "Seca Contacts" (#33),
+ * and whether the icons keep their gradient (#131).
  *
- * One switch renames all three, because nobody wants two of their three icons renamed. A
- * launcher may take a moment to notice, and some redraw the drawer only when something else
- * makes them look again.
+ * Each switch changes all three apps, because nobody wants two of their three icons renamed or
+ * redrawn. A launcher may take a moment to notice, and some redraw the drawer only when
+ * something else makes them look again. Changing the icon also moves it: the launcher sees a
+ * new entry, so one placed on the home screen has to be placed again.
  */
 @Composable
 fun SuiteNamesSection() {
     val context = LocalContext.current
-    var plain by remember { mutableStateOf(PlainNames.enabled(context)) }
+    var plain by remember { mutableStateOf(LauncherEntry.plainNames(context)) }
+    var simple by remember { mutableStateOf(LauncherEntry.simpleIcons(context)) }
     SecaSectionLabel(stringResource(R.string.suite_names_section))
-    SecaGroupItem(index = 0, count = 1) {
+    SecaGroupItem(index = 0, count = 2) {
         SecaSettingRow(
             icon = SecaIcons.Label,
             title = stringResource(R.string.suite_plain_names),
@@ -122,6 +125,22 @@ fun SuiteNamesSection() {
                 },
             ),
             trailing = { Switch(checked = plain, onCheckedChange = null) },
+        )
+    }
+    SecaGroupItem(index = 1, count = 2) {
+        SecaSettingRow(
+            icon = SecaIcons.AutoAwesome,
+            title = stringResource(R.string.suite_simple_icons),
+            subtitle = stringResource(R.string.suite_simple_icons_hint),
+            modifier = Modifier.toggleable(
+                value = simple,
+                role = Role.Switch,
+                onValueChange = { on ->
+                    simple = on
+                    SuiteOrderSync.setSimpleIcons(context, on)
+                },
+            ),
+            trailing = { Switch(checked = simple, onCheckedChange = null) },
         )
     }
 }
@@ -146,6 +165,7 @@ object SuiteOrderSync {
     internal const val ACTION = "com.seca.suite.action.ORDER"
     private const val EXTRA_ORDER = "order"
     private const val EXTRA_PLAIN_NAMES = "plain_names"
+    private const val EXTRA_SIMPLE_ICONS = "simple_icons"
     private const val SEPARATOR = ","
 
     /** The order the bar stands in, here and in the siblings. */
@@ -162,8 +182,14 @@ object SuiteOrderSync {
      * this goes by broadcast rather than by a setting one app reads out of another.
      */
     fun setPlainNames(context: Context, plain: Boolean) {
-        PlainNames.apply(context, plain)
+        LauncherEntry.apply(context, plain = plain)
         tell(context) { putExtra(EXTRA_PLAIN_NAMES, plain) }
+    }
+
+    /** Whether the launcher shows the simplified icons, here and in the siblings, the same way. */
+    fun setSimpleIcons(context: Context, simple: Boolean) {
+        LauncherEntry.apply(context, simple = simple)
+        tell(context) { putExtra(EXTRA_SIMPLE_ICONS, simple) }
     }
 
     private fun tell(context: Context, extras: Intent.() -> Intent) {
@@ -192,13 +218,18 @@ object SuiteOrderSync {
             } else {
                 null
             }
-            // Renaming the launcher entry is a call into the package manager, which is not a
+            val simple = if (intent.hasExtra(EXTRA_SIMPLE_ICONS)) {
+                intent.getBooleanExtra(EXTRA_SIMPLE_ICONS, false)
+            } else {
+                null
+            }
+            // Changing the launcher entry is a call into the package manager, which is not a
             // thing to do on the thread that draws.
             val pending = goAsync()
             CoroutineScope(Dispatchers.IO).launch {
                 try {
                     order?.let { SuiteOrder.store(context, it) }
-                    plain?.let { PlainNames.apply(context, it) }
+                    if (plain != null || simple != null) LauncherEntry.apply(context, plain = plain, simple = simple)
                 } finally {
                     pending.finish()
                 }
