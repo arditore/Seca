@@ -21,10 +21,12 @@
     <string name="backup">Backup</string>
     <plurals name="backup_contacts_filed">
         <item quantity="one">%d contatto rimesso nel suo profilo</item>
+        <item quantity="many">%d contatti rimessi nei loro profili</item>
         <item quantity="other">%d contatti rimessi nei loro profili</item>
     </plurals>
     <plurals name="backup_contacts_missing">
         <item quantity="one">%d scheda mancante non ricreata: consenti la modifica dei contatti, quindi ripristina di nuovo</item>
+        <item quantity="many">%d schede mancanti non ricreate: consenti la modifica dei contatti, quindi ripristina di nuovo</item>
         <item quantity="other">%d schede mancanti non ricreate: consenti la modifica dei contatti, quindi ripristina di nuovo</item>
     </plurals>
     <string name="add_custom_field">Aggiungi un campo</string>
@@ -42,6 +44,7 @@
     <string name="cancel">Annulla</string>
     <plurals name="cards_merged">
         <item quantity="one">%d scheda unita</item>
+        <item quantity="many">%d schede unite</item>
         <item quantity="other">%d schede unite</item>
     </plurals>
     <string name="change_photo">Cambia foto</string>
@@ -64,6 +67,7 @@
     <string name="contact_ringtone">Suoneria contatto</string>
     <plurals name="contacts_added">
         <item quantity="one">%d contatto aggiunto</item>
+        <item quantity="many">%d contatti aggiunti</item>
         <item quantity="other">%d contatti aggiunti</item>
     </plurals>
     <string name="contacts_already_here">Questi contatti sono già su questo telefono</string>
@@ -72,14 +76,17 @@
     <string name="contacts_imported_some_refused">Aggiunti: %1$d. Rifiutati dal telefono: %2$d.</string>
     <plurals name="contacts_count">
         <item quantity="one">%d contatto</item>
+        <item quantity="many">%d contatti</item>
         <item quantity="other">%d contatti</item>
     </plurals>
     <plurals name="contacts_exported">
         <item quantity="one">%d contatto esportato</item>
+        <item quantity="many">%d contatti esportati</item>
         <item quantity="other">%d contatti esportati</item>
     </plurals>
     <plurals name="contacts_imported">
         <item quantity="one">%d contatto importato</item>
+        <item quantity="many">%d contatti importati</item>
         <item quantity="other">%d contatti importati</item>
     </plurals>
     <string name="create">Crea</string>
@@ -118,22 +125,26 @@
     <string name="import_contacts_hint">Da un file .vcf; quelli già presenti vengono saltati</string>
     <plurals name="import_label_text">
         <item quantity="one">%d persona in questa etichetta.</item>
+        <item quantity="many">%d persone in questa etichetta.</item>
         <item quantity="other">%d persone in questa etichetta.</item>
     </plurals>
     <string name="job_title">Qualifica lavorativa</string>
     <plurals name="label_members">
         <item quantity="one">%d persona</item>
+        <item quantity="many">%d persone</item>
         <item quantity="other">%d persone</item>
     </plurals>
     <string name="label_name">Etichetta</string>
     <string name="merge">Unisci</string>
     <plurals name="merge_cards">
         <item quantity="one">Unisci %d scheda</item>
+        <item quantity="many">Unisci queste %d schede</item>
         <item quantity="other">Unisci queste %d schede</item>
     </plurals>
     <string name="merge_cards_text">%1$s diventerà un unico contatto, archiviato nel profilo della prima scheda.</string>
     <plurals name="merge_cards_title">
         <item quantity="one">Unire %d scheda?</item>
+        <item quantity="many">Unire %d schede?</item>
         <item quantity="other">Unire %d schede?</item>
     </plurals>
     <string name="merge_failed">Impossibile eseguire l\'unione</string>
@@ -241,6 +252,7 @@
     <string name="birthday_with_age">%1$s (%2$s)</string>
     <plurals name="years_old">
         <item quantity="one">%d anno</item>
+        <item quantity="many">%d anni</item>
         <item quantity="other">%d anni</item>
     </plurals>
     <string name="default_one">Predefinito</string>
@@ -264,6 +276,7 @@
     <string name="accounts_none">Nessun account contiene un contatto su questo telefono</string>
     <plurals name="accounts_holding">
         <item quantity="one">%d contatto</item>
+        <item quantity="many">%d contatti</item>
         <item quantity="other">%d contatti</item>
     </plurals>
     <string name="sort_by">Ordina per</string>

@@ -62,10 +62,12 @@
     <string name="clock">Orologio</string>
     <plurals name="clock_ahead">
         <item quantity="one">Il telefono è in anticipo di %d s: corretto con l\'orario del relay</item>
+        <item quantity="many">Il telefono è in anticipo di %d s: corretto con l\'orario del relay</item>
         <item quantity="other">Il telefono è in anticipo di %d s: corretto con l\'orario del relay</item>
     </plurals>
     <plurals name="clock_behind">
         <item quantity="one">Il telefono è in ritardo di %d s: corretto con l\'orario del relay</item>
+        <item quantity="many">Il telefono è in ritardo di %d s: corretto con l\'orario del relay</item>
         <item quantity="other">Il telefono è in ritardo di %d s: corretto con l\'orario del relay</item>
     </plurals>
     <string name="clock_on_time">Sull\'orario del relay</string>
@@ -94,6 +96,7 @@
     <string name="conversations">Conversazioni</string>
     <plurals name="conversations_count">
         <item quantity="one">%d conversazione</item>
+        <item quantity="many">%d conversazioni</item>
         <item quantity="other">%d conversazioni</item>
     </plurals>
     <string name="copy">Copia</string>
@@ -104,6 +107,7 @@
     <string name="day_at">%1$s alle %2$s</string>
     <plurals name="days_ago">
         <item quantity="one">%d giorno fa</item>
+        <item quantity="many">%d giorni fa</item>
         <item quantity="other">%d giorni fa</item>
     </plurals>
     <string name="default_banner_text">Android affida i messaggi a una sola app alla volta.</string>
@@ -152,6 +156,7 @@
     <string name="got_it">Ho capito</string>
     <plurals name="hours_ago">
         <item quantity="one">%d ora fa</item>
+        <item quantity="many">%d ore fa</item>
         <item quantity="other">%d ore fa</item>
     </plurals>
     <string name="in_an_hour">Tra un\'ora</string>
@@ -177,6 +182,7 @@
     <string name="link_keys_unavailable">Chiavi non disponibili: %1$s</string>
     <plurals name="link_messages_count">
         <item quantity="one">%d messaggio Seca Link</item>
+        <item quantity="many">%d messaggi Seca Link</item>
         <item quantity="other">%d messaggi Seca Link</item>
     </plurals>
     <string name="link_no_relay">Nessun relay ha accettato la chiave</string>
@@ -186,6 +192,7 @@
     <string name="link_publish_failed">Pubblicazione fallita: %1$s</string>
     <plurals name="link_published">
         <item quantity="one">Chiave pubblicata su %d relay</item>
+        <item quantity="many">Chiave pubblicata su %d relay</item>
         <item quantity="other">Chiave pubblicata su %d relay</item>
     </plurals>
     <string name="link_publishing">Pubblicazione della tua chiave…</string>
@@ -206,15 +213,18 @@
     <string name="messages">Messaggi</string>
     <plurals name="messages_added">
         <item quantity="one">%d messaggio aggiunto</item>
+        <item quantity="many">%d messaggi aggiunti</item>
         <item quantity="other">%d messaggi aggiunti</item>
     </plurals>
     <plurals name="messages_count">
         <item quantity="one">%d messaggio</item>
+        <item quantity="many">%d messaggi</item>
         <item quantity="other">%d messaggi</item>
     </plurals>
     <string name="mic_unavailable">Il microfono non è disponibile</string>
     <plurals name="minutes_ago">
         <item quantity="one">%d min fa</item>
+        <item quantity="many">%d min fa</item>
         <item quantity="other">%d min fa</item>
     </plurals>
     <string name="mismatch_hint">Controlla che sia davvero il codice di %1$s. Se ancora non corrisponde, qualcuno potrebbe essere in mezzo: non condividere nulla di sensibile.</string>
@@ -308,6 +318,7 @@
     <string name="relays">Relay</string>
     <plurals name="relays_count">
         <item quantity="one">%d relay Nostr pubblico e gratuito</item>
+        <item quantity="many">%d relay Nostr pubblici e gratuiti</item>
         <item quantity="other">%d relay Nostr pubblici e gratuiti</item>
     </plurals>
     <string name="relays_hint">I relay Nostr sono pubblici, gratuiti e gestiti da volontari. Ricevono solo chiavi pubbliche e messaggi crittografati, e vedono l\'indirizzo IP del telefono. Sono accettate solo connessioni crittografate (wss).</string>
@@ -337,6 +348,7 @@
     <string name="scheduled_at">Programmato · %1$s</string>
     <plurals name="scheduled_count">
         <item quantity="one">%d messaggio programmato</item>
+        <item quantity="many">%d messaggi programmati</item>
         <item quantity="other">%d messaggi programmati</item>
     </plurals>
     <string name="scheduled_message">Messaggio programmato</string>
@@ -359,16 +371,19 @@
     <string name="show_code_hint">Mostra questo codice a %1$s, oppure scansiona il loro: i tuoi messaggi saranno crittografati senza aspettare un SMS.</string>
     <plurals name="sms_added">
         <item quantity="one">%d SMS aggiunto</item>
+        <item quantity="many">%d SMS aggiunti</item>
         <item quantity="other">%d SMS aggiunti</item>
     </plurals>
     <string name="sms_app">App SMS</string>
     <plurals name="sms_count">
         <item quantity="one">%d SMS</item>
+        <item quantity="many">%d SMS</item>
         <item quantity="other">%d SMS</item>
     </plurals>
     <string name="spam">Spam</string>
     <plurals name="spam_count">
         <item quantity="one">%d conversazione pubblicitaria</item>
+        <item quantity="many">%d conversazioni pubblicitarie</item>
         <item quantity="other">%d conversazioni pubblicitarie</item>
     </plurals>
     <string name="sweep_file">Archiviali</string>
@@ -386,20 +401,24 @@
     <string name="through_tor">Attraverso Tor, con Orbot</string>
     <plurals name="timer_days">
         <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
         <item quantity="other">%d giorni</item>
     </plurals>
     <string name="timer_hint">I nuovi messaggi vengono cancellati da entrambi i telefoni dopo questo periodo.</string>
     <plurals name="timer_hours">
         <item quantity="one">%d ora</item>
+        <item quantity="many">%d ore</item>
         <item quantity="other">%d ore</item>
     </plurals>
     <plurals name="timer_minutes">
         <item quantity="one">%d min</item>
+        <item quantity="many">%d min</item>
         <item quantity="other">%d min</item>
     </plurals>
     <string name="timer_off">Disattivato</string>
     <plurals name="timer_weeks">
         <item quantity="one">%d settimana</item>
+        <item quantity="many">%d settimane</item>
         <item quantity="other">%d settimane</item>
     </plurals>
     <string name="to">A</string>
@@ -441,12 +460,14 @@
     <string name="your_reply">La tua risposta</string>
     <plurals name="sweep_found">
         <item quantity="one">%1$d conversazione da archiviare</item>
+        <item quantity="many">%1$d conversazioni da archiviare</item>
         <item quantity="other">%1$d conversazioni da archiviare</item>
     </plurals>
     <string name="caption_on_sim">%1$s · %2$s</string>
     <string name="choose">Scegli</string>
     <plurals name="delete_conversations">
         <item quantity="one">Eliminare %d conversazione?</item>
+        <item quantity="many">Eliminare %d conversazioni?</item>
         <item quantity="other">Eliminare %d conversazioni?</item>
     </plurals>
     <string name="sent_sound_section">Suono</string>

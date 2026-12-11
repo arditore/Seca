@@ -23,6 +23,7 @@
     <string name="design_passphrase_opening_hint">La password scelta quando è stato creato il backup.</string>
     <plurals name="design_passphrase_too_short">
         <item quantity="one">Almeno %d carattere</item>
+        <item quantity="many">Almeno %d caratteri</item>
         <item quantity="other">Almeno %d caratteri</item>
     </plurals>
     <string name="design_private_screen">Schermo privato</string>

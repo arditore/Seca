@@ -14,10 +14,12 @@
     <string name="audio_speaker">Altoparlante</string>
     <plurals name="backup_calls_added">
         <item quantity="one">%d chiamata aggiunta, filtro ripristinato</item>
+        <item quantity="many">%d chiamate aggiunte, filtro ripristinato</item>
         <item quantity="other">%d chiamate aggiunte, filtro ripristinato</item>
     </plurals>
     <plurals name="backup_calls_and_filtering">
         <item quantity="one">%d chiamata e filtro</item>
+        <item quantity="many">%d chiamate e filtro</item>
         <item quantity="other">%d chiamate e filtro</item>
     </plurals>
     <string name="backup_filtering_restored">filtro ripristinato</string>
@@ -101,6 +103,7 @@
     <string name="contacts">Contatti</string>
     <plurals name="contacts_count">
         <item quantity="one">%d contatto</item>
+        <item quantity="many">%d contatti</item>
         <item quantity="other">%d contatti</item>
     </plurals>
     <string name="copy_number">Copia numero</string>
@@ -117,6 +120,7 @@
     <string name="default_on_hint">Schermata chiamata, profilo del chiamante, blocco numeri</string>
     <plurals name="delete_calls">
         <item quantity="one">Elimina %d chiamata</item>
+        <item quantity="many">Elimina queste %d chiamate</item>
         <item quantity="other">Elimina queste %d chiamate</item>
     </plurals>
     <string name="delete_this_history">Elimina questa cronologia</string>
@@ -154,6 +158,7 @@
     <string name="message">Messaggio</string>
     <plurals name="missed_calls">
         <item quantity="one">%d chiamata persa</item>
+        <item quantity="many">%d chiamate perse</item>
         <item quantity="other">%d chiamate perse</item>
     </plurals>
     <string name="missed_open_history">Apri la cronologia per vedere chi ha chiamato</string>
