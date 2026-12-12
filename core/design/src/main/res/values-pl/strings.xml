@@ -59,7 +59,7 @@
     <string name="design_calendar">Kalendarz</string>
     <string name="design_calendar_hint">Kalendarz, w którym wszystkie trzy aplikacje zapisują daty</string>
     <string name="design_calendar_phone">Ten z telefonu</string>
-    <string name="design_calendar_gregorian">Gregański</string>
+    <string name="design_calendar_gregorian">Gregoriański</string>
     <string name="design_calendar_persian">Perski (hidżra słoneczna)</string>
     <string name="design_calendar_islamic">Muzułmański (Umm al-Kura)</string>
     <string name="design_calendar_buddhist">Buddyjski</string>
