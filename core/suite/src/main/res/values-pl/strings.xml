@@ -15,7 +15,7 @@
     <string name="auto_never_run">Jeszcze żadnej</string>
     <string name="auto_no_folder">Nie wybrano żadnego folderu.</string>
     <string name="auto_no_passphrase">Nie udało się odczytać hasła. Ustaw je ponownie.</string>
-    <string name="auto_passphrase_hint">Przechowywane na tym telefonie, zapieczętowane przez układ bezpieczeństwa, bo kopia zapisywana o trzeciej nad ranem nie może się zatrzymać, żeby o nie poprosić. Bez niego kopii nie da się otworzyć, ani tutaj, ani nigdzie indziej.</string>
+    <string name="auto_passphrase_hint">Przechowywane na tym telefonie, chronione przez układ bezpieczeństwa, ponieważ kopia zapisywana o trzeciej nad ranem nie może się zatrzymać, żeby o nie poprosić. Bez niego kopii nie da się otworzyć, ani tutaj, ani nigdzie indziej.</string>
     <string name="auto_passphrase_title">Hasło do tych kopii</string>
     <string name="auto_portable">Zapisuj też czytelną kopię</string>
     <string name="auto_portable_hint">Kontakty, połączenia i SMS-y w otwartych formatach</string>
