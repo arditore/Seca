@@ -289,7 +289,7 @@
     <string name="sort_by_family">Nazwiska</string>
     <string name="sim_changed">Zmieniono na karcie</string>
     <string name="from_an_account">Z książki adresowej</string>
-    <string name="from_an_account_hint">Profil oparty na książce bierze z niej swoje osoby i nadąża za nią. Nic nie jest do niej zapisywane.</string>
+    <string name="from_an_account_hint">Profil oparty na książce adresowej pobiera z niej kontakty i na bieżąco je synchronizuje. Żadne dane nie są zapisywane w samej książce.</string>
     <string name="name_prefix">Tytuł</string>
-    <string name="name_suffix">Litery po nazwisku</string>
+    <string name="name_suffix">Skrót po nazwisku</string>
 </resources>
