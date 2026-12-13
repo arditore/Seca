@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_accept_intro">Seca Link: đã chấp nhận lời mời, tin nhắn của chúng ta đã được mã hóa.</string>
+    <string name="link_encryption_failed">Mã hóa không thành công</string>
+    <string name="link_incomplete_invitation">Lời mời không đầy đủ</string>
+    <string name="link_invalid_keys">Khóa không hợp lệ: %1$s</string>
+    <string name="link_invite_intro">Seca Link: tôi mời bạn tham gia cuộc trò chuyện được mã hóa bằng Seca Messages.</string>
+    <string name="link_keys_not_found">Không tìm thấy khóa trên các máy chủ chuyển tiếp</string>
+    <string name="link_no_key_received">Chưa nhận được khóa từ liên hệ này</string>
+    <string name="link_no_network">Không thể truy cập mạng</string>
+    <string name="link_no_relay_accepted">Không máy chủ chuyển tiếp nào chấp nhận tin nhắn</string>
+    <string name="link_not_kept">Đã chấp nhận khóa nhưng không lưu giữ</string>
+    <string name="link_unknown_contact">Liên hệ không xác định</string>
+    <string name="link_untrusted_key">Khóa chưa được chấp thuận: %1$s</string>
+</resources>

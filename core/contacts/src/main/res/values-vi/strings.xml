@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contacts_number_place">%1$s · %2$s</string>
+    <string name="contacts_number_short">Số ngắn</string>
+    <string name="contacts_number_unknown">Số không đầy đủ hoặc không xác định</string>
+</resources>
