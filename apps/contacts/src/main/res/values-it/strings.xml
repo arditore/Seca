@@ -288,5 +288,5 @@
     <string name="from_an_account">Da una rubrica</string>
     <string name="from_an_account_hint">Un profilo che rappresenta una rubrica prende le sue persone dalla rubrica stessa e si tiene aggiornato con essa. Nulla viene scritto nella rubrica.</string>
     <string name="name_prefix">Titolo</string>
-    <string name="name_suffix">Lettere dopo il nome</string>
+    <string name="name_suffix">Suffisso</string>
 </resources>
