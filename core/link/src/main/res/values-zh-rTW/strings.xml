@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="link_accept_intro">Seca Link：已接受邀請，我们的消息已加密。</string>
+    <string name="link_encryption_failed">加密失敗</string>
+    <string name="link_incomplete_invitation">邀請不完整</string>
+    <string name="link_invalid_keys">金鑰無效：%1$s</string>
+    <string name="link_invite_intro">Seca Link：邀請你用 Seca 信息進行加密聊天。</string>
+    <string name="link_keys_not_found">在中繼伺服器上找不到金鑰</string>
+    <string name="link_no_key_received">沒有收到該聯絡人的金鑰</string>
+    <string name="link_no_network">沒有網路連接</string>
+    <string name="link_no_relay_accepted">沒有中繼伺服器接收这条消息</string>
+    <string name="link_not_kept">已接受金鑰，但沒有保存</string>
+    <string name="link_unknown_contact">未知聯絡人</string>
+    <string name="link_untrusted_key">金鑰未獲得認可：%1$s</string>
+</resources>
