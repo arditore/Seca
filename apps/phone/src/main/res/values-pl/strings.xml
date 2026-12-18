@@ -112,7 +112,7 @@
         <item quantity="few">Usuń te %d połączenia</item>
         <item quantity="many">Usuń te %d połączeń</item>
     </plurals>
-    <string name="delete_this_history">Usuń tę historię</string>
+    <string name="delete_this_history">Usuń tą historię</string>
     <string name="dynamic_colors">Kolory dynamiczne</string>
     <string name="dynamic_colors_hint">Dopasowane do tapety telefonu</string>
     <string name="empty_all">Brak połączeń</string>
