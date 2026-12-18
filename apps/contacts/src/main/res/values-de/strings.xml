@@ -20,8 +20,8 @@
     <string name="app_name">Seca Kontakte</string>
     <string name="backup">Backup</string>
     <plurals name="backup_contacts_filed">
-        <item quantity="one">%d Kontakt zurück in seinem Profil</item>
-        <item quantity="other">%d Kontakte zurück in ihren Profilen</item>
+        <item quantity="one">%d Kontakt wieder in seinem Profil</item>
+        <item quantity="other">%d Kontakte wieder in ihren Profilen</item>
     </plurals>
     <plurals name="backup_contacts_missing">
         <item quantity="one">%d fehlende Karte nicht neu erstellt: Bearbeiten von Kontakten erlauben, dann erneut wiederherstellen</item>
@@ -31,7 +31,7 @@
     <string name="add_the_year">Jahr hinzufügen</string>
     <string name="backup_done">Verschlüsseltes Backup: %1$s</string>
     <string name="backup_failed">Das Backup ist fehlgeschlagen</string>
-    <string name="backup_hint">Bewahren Sie eine Kopie außerhalb dieses Telefons auf</string>
+    <string name="backup_hint">Bewahre eine Kopie außerhalb dieses Telefons auf</string>
     <string name="backup_profiles_only">nur Profile, der Zugriff auf Kontakte wurde verweigert</string>
     <string name="backup_profiles_restored">Profile wiederhergestellt</string>
     <string name="backup_profiles_restored_no_access">Profile wiederhergestellt; erlaube den Zugriff auf Kontakte in Seca Kontakte und stelle dann erneut wieder her, um die Karten einzuordnen</string>
@@ -46,7 +46,7 @@
     </plurals>
     <string name="change_photo">Foto ändern</string>
     <string name="choose_contacts">Kontakte auswählen</string>
-    <string name="custom_field_name">Name des Feldes</string>
+    <string name="custom_field_name">Feldname</string>
     <string name="custom_field_value">Inhalt</string>
     <string name="custom_fields">Eigene Felder</string>
     <string name="delete_contacts_text">Sie verlassen dieses Telefon, mit allem, was darin gespeichert ist.</string>
@@ -61,7 +61,7 @@
     <string name="contact_info">Kontaktinfos</string>
     <string name="contact_not_found">Kontakt nicht gefunden</string>
     <string name="contact_not_found_hint">Er wurde möglicherweise gelöscht.</string>
-    <string name="contact_ringtone">Klingelton des Kontakts</string>
+    <string name="contact_ringtone">Kontakt-Klingelton</string>
     <plurals name="contacts_added">
         <item quantity="one">%d Kontakt hinzugefügt</item>
         <item quantity="other">%d Kontakte hinzugefügt</item>
@@ -69,7 +69,7 @@
     <string name="contacts_already_here">Diese Kontakte sind bereits auf diesem Gerät</string>
     <string name="contact_not_saved">Dieses Gerät hat das Speichern des Kontakts verweigert. Öffne die eigene Kontakte-App des Geräts, suche in den Einstellungen nach dem Speicherort für neue Kontakte und wähle dort ein Konto aus.</string>
     <string name="contact_not_saved_because">Dieses Gerät hat das Speichern des Kontakts verweigert: %1$s</string>
-    <string name="contacts_imported_some_refused">Hinzugefügt: %1$d. Vob Gerät abgelehnt: %2$d.</string>
+    <string name="contacts_imported_some_refused">Hinzugefügt: %1$d. Vom Gerät abgelehnt: %2$d.</string>
     <plurals name="contacts_count">
         <item quantity="one">%d Kontakt</item>
         <item quantity="other">%d Kontakte</item>
@@ -91,7 +91,7 @@
     <string name="delete_contact_text">„%1$s“ verschwindet von diesem Telefon, endgültig.</string>
     <string name="delete_contact_title">Diesen Kontakt löschen?</string>
     <string name="delete_named">%1$s löschen</string>
-    <string name="delete_profile_text">Die zugehörigen Kontakte wandern zurück zu Main. Es wird kein Kontakt gelöscht.</string>
+    <string name="delete_profile_text">Die zugehörigen Kontakte wandern zurück ins Hauptprofil. Es wird kein Kontakt gelöscht.</string>
     <string name="delete_profile_title">„%1$s“ löschen?</string>
     <string name="duplicates">Duplikate</string>
     <string name="duplicates_hint">Mehrere Karten einer Person, zusammengeführt</string>
@@ -125,7 +125,7 @@
         <item quantity="one">%d Person</item>
         <item quantity="other">%d Personen</item>
     </plurals>
-    <string name="label_name">Bezeichnung</string>
+    <string name="label_name">Label</string>
     <string name="merge">Zusammenführen</string>
     <plurals name="merge_cards">
         <item quantity="one">%d Karte zusammenführen</item>
@@ -152,7 +152,7 @@
     <string name="nickname">Spitzname</string>
     <string name="no_contact_info">Keine Nummer oder E-Mail-Adresse.</string>
     <string name="no_contacts">Keine Kontakte</string>
-    <string name="no_contacts_hint">Auf diesem Gerät gespeicherte Kontakte erscheinen hier. Wenn dieses Gerät Kontakte speichert, die du hier nicht siehst, schränkt es ein, was diese App lesen darf: Prüfe die Berechtigung für Kontakte.</string>
+    <string name="no_contacts_hint">Die auf diesem Telefon gespeicherten Kontakte werden hier angezeigt. Falls dieses Telefon Kontakte enthält, die hier nicht angezeigt werden, sind die Lesezugriffsrechte dieser App eingeschränkt: Überprüfe die Berechtigungen für Kontakte.</string>
     <string name="no_contacts_in_file">Keine Kontakte in dieser Datei</string>
     <string name="no_duplicates">Keine Duplikate</string>
     <string name="no_duplicates_hint">Keine zwei Kontakte haben denselben Namen oder dieselbe Nummer.</string>
@@ -200,7 +200,7 @@
     <string name="restore_backup_hint">Stellt fehlende Kontakte wieder her, jeweils in ihrem Profil</string>
     <string name="save">Speichern</string>
     <string name="saved_in">Gespeichert in</string>
-    <string name="saved_in_account_hint">Dieses Konto synchronisiert ihn überallhin, wohin das Konto reicht</string>
+    <string name="saved_in_account_hint">Dieses Konto synchronisiert ihn überall dorthin, wo das Konto verwendet wird.</string>
     <string name="saved_on_phone_hint">Nur hier gespeichert und nirgendwo sonst; er wird mit nichts synchronisiert</string>
     <string name="search_contacts">Kontakte suchen</string>
     <string name="send_message">Nachricht senden</string>
@@ -214,17 +214,17 @@
     <string name="sim_add_contact_hint">Ein Name und eine Nummer, so wie die Karte sie speichert</string>
     <string name="sim_added">Auf die Karte geschrieben</string>
     <string name="sim_allow_reading">Karte lesen</string>
-    <string name="sim_allow_reading_hint">Auf diesem Telefon gelesen, nie gesendet</string>
+    <string name="sim_allow_reading_hint">Von diesem Telefon gelesen, nie gesendet</string>
     <string name="sim_contacts">SIM-Karte</string>
     <string name="sim_contacts_hint">Die Kontakte auf der Karte</string>
-    <string name="sim_contacts_none">Auf dieser Karte steht kein Kontakt.</string>
+    <string name="sim_contacts_none">Auf dieser Karte ist kein Kontakt gespeichert.</string>
     <string name="sim_contacts_note">Eine Karte behält einen Namen, eine Nummer und manchmal eine E-Mail-Adresse, mehr nicht. Sie ist kein Konto: Was auf der Karte steht, bleibt dort, bis es kopiert wird.</string>
     <string name="sim_copied">Aufs Telefon kopiert</string>
     <string name="sim_copy_to_phone">Aufs Telefon kopieren</string>
     <string name="sim_entry_index">Nr. %1$d</string>
     <string name="sim_remove_from_card">Von der Karte entfernen</string>
     <string name="sim_removed">Von der Karte entfernt</string>
-    <string name="sim_unreadable">Dieses Telefon hat die Karte nicht lesen lassen.</string>
+    <string name="sim_unreadable">Dieses Telefon hat das Auslesen der Karte verhindert.</string>
     <string name="sim_write_failed">Die Karte hat es abgelehnt.</string>
     <string name="sim_no_number">Nummer nicht auf der Karte</string>
     <string name="sim_number_missing_hint">Viele Anbieter lassen die Nummer auf der Karte weg: Füge sie unten hinzu.</string>
@@ -250,19 +250,19 @@
     <string name="arrange_favorites_hint">Der erste in dieser Liste ist der erste in der Reihe.</string>
     <string name="arrange_earlier">%1$s nach vorne</string>
     <string name="arrange_later">%1$s nach hinten</string>
-    <string name="photo_shape">Form des Bildes</string>
-    <string name="photo_shape_everyone">Wie bei allen</string>
+    <string name="photo_shape">Fotoformat</string>
+    <string name="photo_shape_everyone">Wie bei allen anderen</string>
     <string name="app_name_plain">Kontakte</string>
     <string name="settings_appearance_hint">Palette, Formen, Reihenfolge</string>
     <string name="settings_backup_hint">Sicherungen, Import und Export</string>
-    <string name="settings_tidy_hint">Ihre Karte, Duplikate</string>
-    <string name="settings_privacy_hint">Sperre, privater Bildschirm</string>
+    <string name="settings_tidy_hint">Deine Karte, Duplikate</string>
+    <string name="settings_privacy_hint">App-Sperre, privater Bildschirm</string>
     <string name="settings_profiles_hint">Arbeit, Familie und der Rest</string>
     <string name="block_contact">Diesen Kontakt sperren</string>
     <string name="block_asked">In Seca Telefon gesperrt. Rückgängig in dessen Einstellungen, unter Gesperrte Nummern.</string>
     <string name="accounts">Konten</string>
     <string name="settings_accounts_hint">Welche angezeigt werden</string>
-    <string name="accounts_hint">Ein Konto auszuschalten blendet seine Zeilen aus. Nichts wird gelöscht.</string>
+    <string name="accounts_hint">Ein Konto auszuschalten blendet dessen Zeilen aus. Nichts wird gelöscht.</string>
     <string name="accounts_none">Kein Konto enthält Kontakte auf diesem Telefon</string>
     <plurals name="accounts_holding">
         <item quantity="one">%d Kontakt</item>
@@ -273,7 +273,7 @@
     <string name="sort_by_family">Nachname</string>
     <string name="sim_changed">Auf der Karte geändert</string>
     <string name="from_an_account">Aus einem Adressbuch</string>
-    <string name="from_an_account_hint">Ein Profil, das für ein Adressbuch steht, nimmt seine Leute aus dem Buch und bleibt damit aktuell. In das Buch wird nichts geschrieben.</string>
+    <string name="from_an_account_hint">Ein Profil, das für ein Adressbuch steht, bezieht seine Personen aus dem Adressbuch selbst und richtet sich nach diesem. Es wird nichts in das Adressbuch geschrieben..</string>
     <string name="name_prefix">Titel</string>
     <string name="name_suffix">Namenszusatz</string>
 </resources>
